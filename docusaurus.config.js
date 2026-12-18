@@ -251,6 +251,11 @@ var _hmt = _hmt || [];
             className: 'navbar-super-agent-hot',
             items: [
               {
+                to: '/insight-monitor/overview/project-intro',
+                activeBaseRegex: '^/insight-monitor(?:/|$)',
+                label: 'Watch AI',
+              },
+              {
                 to: '/super-agent/overview/project-intro',
                 activeBaseRegex: '^/super-agent(?:/|$)',
                 label: 'Nexus Agent AI',
@@ -301,6 +306,11 @@ var _hmt = _hmt || [];
                 type: 'docSidebar',
                 sidebarId: 'agentUpMemorySidebar',
                 label: 'Agent-Up-Memory（智能体认知引擎）',
+              },
+              {
+                type: 'docSidebar',
+                sidebarId: 'insightMonitorSidebar',
+                label: 'Watch AI（洞察者智能体全链路监控）',
               },
             ],
           },

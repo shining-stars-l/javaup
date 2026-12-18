@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="520" viewBox="0 0 1120 520" role="img" aria-label="基于唯一父子关系的服务拓扑防误连线">
+  <title>基于唯一父子关系的服务拓扑防误连线</title>
+  <defs>
+    <marker id="arr-4b649c" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#4b649c"/>
+    </marker>
+    <marker id="arr-s-4b649c" viewBox="0 0 10 10" refX="1.8" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto">
+      <path d="M 9 1.5 L 1 5 L 9 8.5 z" fill="#4b649c"/>
+    </marker>
+    <marker id="arr-8b63d9" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#8b63d9"/>
+    </marker>
+    <marker id="arr-s-8b63d9" viewBox="0 0 10 10" refX="1.8" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto">
+      <path d="M 9 1.5 L 1 5 L 9 8.5 z" fill="#8b63d9"/>
+    </marker>
+    <marker id="arr-e9669a" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#e9669a"/>
+    </marker>
+    <marker id="arr-s-e9669a" viewBox="0 0 10 10" refX="1.8" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto">
+      <path d="M 9 1.5 L 1 5 L 9 8.5 z" fill="#e9669a"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g id="layer-boxes">
+    <rect x="32" y="54" width="496" height="430" rx="14" fill="#ffffff" stroke="#3b69b8" stroke-width="2" stroke-dasharray="9 6"/>
+    <rect x="624" y="54" width="464" height="194" rx="14" fill="#ffffff" stroke="#8b63d9" stroke-width="2" stroke-dasharray="9 6"/>
+    <rect x="624" y="294" width="464" height="190" rx="14" fill="#ffffff" stroke="#3b69b8" stroke-width="2" stroke-dasharray="9 6"/>
+  </g>
+  <g id="layer-edges">
+    <path d="M 240.0 198.0 L 240.0 236.0 Q 240.0 246.0 230.0 246.0 L 152.0 246.0 Q 142.0 246.0 142.0 256.0 L 142.0 304.0" fill="none" stroke="#4b649c" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-4b649c)"/>
+    <path d="M 320.0 198.0 L 320.0 236.0 Q 320.0 246.0 330.0 246.0 L 408.0 246.0 Q 418.0 246.0 418.0 256.0 L 418.0 304.0" fill="none" stroke="#4b649c" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-4b649c)"/>
+    <line x1="192" y1="348" x2="368" y2="348" stroke="#e9669a" stroke-width="2.4" stroke-dasharray="7 5"/>
+    <path d="M 528.0 150.0 L 624.0 150.0" fill="none" stroke="#8b63d9" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-8b63d9)"/>
+    <path d="M 856.0 248.0 L 856.0 294.0" fill="none" stroke="#4b649c" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-4b649c)"/>
+  </g>
+  <g id="layer-nodes">
+    <g transform="translate(242.0,88.0) scale(0.950)">
+    <rect x="18" y="10" width="44" height="60" rx="7" fill="#60a5fa" stroke="#1c2536" stroke-width="2.5"/>
+    <rect x="25" y="18" width="30" height="10" rx="3" fill="#ffffff" stroke="#1c2536" stroke-width="2"/>
+    <rect x="25" y="34" width="30" height="10" rx="3" fill="#ffffff" stroke="#1c2536" stroke-width="2"/>
+    <circle cx="31" cy="23" r="2.2" fill="#fde047"/>
+    <circle cx="31" cy="39" r="2.2" fill="#fde047"/>
+    <line x1="38" y1="23" x2="50" y2="23" stroke="#1c2536" stroke-width="2" stroke-linecap="round"/>
+    <line x1="38" y1="39" x2="50" y2="39" stroke="#1c2536" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="40" cy="57" r="4.5" fill="#fde047" stroke="#1c2536" stroke-width="2"/>
+    </g>
+    <g transform="translate(104.0,310.0) scale(0.950)">
+    <rect x="18" y="10" width="44" height="60" rx="7" fill="#34d399" stroke="#1c2536" stroke-width="2.5"/>
+    <rect x="25" y="18" width="30" height="10" rx="3" fill="#ffffff" stroke="#1c2536" stroke-width="2"/>
+    <rect x="25" y="34" width="30" height="10" rx="3" fill="#ffffff" stroke="#1c2536" stroke-width="2"/>
+    <circle cx="31" cy="23" r="2.2" fill="#ffffff"/>
+    <circle cx="31" cy="39" r="2.2" fill="#ffffff"/>
+    <line x1="38" y1="23" x2="50" y2="23" stroke="#1c2536" stroke-width="2" stroke-linecap="round"/>
+    <line x1="38" y1="39" x2="50" y2="39" stroke="#1c2536" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="40" cy="57" r="4.5" fill="#fde047" stroke="#1c2536" stroke-width="2"/>
+    </g>
+    <g transform="translate(380.0,310.0) scale(0.950)">
+    <rect x="18" y="10" width="44" height="60" rx="7" fill="#fbbf24" stroke="#1c2536" stroke-width="2.5"/>
+    <rect x="25" y="18" width="30" height="10" rx="3" fill="#ffffff" stroke="#1c2536" stroke-width="2"/>
+    <rect x="25" y="34" width="30" height="10" rx="3" fill="#ffffff" stroke="#1c2536" stroke-width="2"/>
+    <circle cx="31" cy="23" r="2.2" fill="#ffffff"/>
+    <circle cx="31" cy="39" r="2.2" fill="#ffffff"/>
+    <line x1="38" y1="23" x2="50" y2="23" stroke="#1c2536" stroke-width="2" stroke-linecap="round"/>
+    <line x1="38" y1="39" x2="50" y2="39" stroke="#1c2536" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="40" cy="57" r="4.5" fill="#fde047" stroke="#1c2536" stroke-width="2"/>
+    </g>
+    <g transform="translate(257.0,325.0) scale(0.575)">
+    <circle cx="40" cy="40" r="27" fill="#fca5a5" stroke="#1c2536" stroke-width="2.5"/>
+    <circle cx="40" cy="40" r="20" fill="#ffffff" stroke="#1c2536" stroke-width="2.2"/>
+    <path d="M31 31 l18 18 M49 31 l-18 18" stroke="#dc2626" stroke-width="4.2" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(655.0,107.0) scale(0.975)">
+    <line x1="22" y1="24" x2="58" y2="24" stroke="#1c2536" stroke-width="2.5"/>
+    <line x1="22" y1="24" x2="40" y2="56" stroke="#1c2536" stroke-width="2.5"/>
+    <line x1="58" y1="24" x2="40" y2="56" stroke="#1c2536" stroke-width="2.5"/>
+    <circle cx="22" cy="24" r="11" fill="#38bdf8" stroke="#1c2536" stroke-width="2.5"/>
+    <circle cx="58" cy="24" r="11" fill="#34d399" stroke="#1c2536" stroke-width="2.5"/>
+    <circle cx="40" cy="56" r="12" fill="#fbbf24" stroke="#1c2536" stroke-width="2.5"/>
+    <path d="M18 24 h8 M22 20 v8" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M54 24 h8" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="40" cy="56" r="4.5" fill="#ffffff" stroke="#1c2536" stroke-width="1.8"/>
+    </g>
+    <rect x="754" y="86" width="304" height="38" rx="10" fill="#4aa3fa"/>
+  <text x="906.0" y="110.2" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">统计调用量 · 错误数 · 平均与 P95</text>
+    <rect x="754" y="138" width="304" height="38" rx="10" fill="#4aa3fa"/>
+  <text x="906.0" y="162.2" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">点开依赖边 → 直达原始 Span 详情</text>
+    <g transform="translate(655.0,347.0) scale(0.975)">
+    <rect x="15" y="14" width="44" height="56" rx="6" fill="#ffffff" stroke="#1c2536" stroke-width="2.5"/>
+    <rect x="27" y="8" width="20" height="12" rx="4" fill="#38bdf8" stroke="#1c2536" stroke-width="2.4"/>
+    <path d="M23 31 l3 3 l5-5" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="36" y1="31" x2="51" y2="31" stroke="#1c2536" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M23 44 l3 3 l5-5" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="36" y1="44" x2="51" y2="44" stroke="#1c2536" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M23 57 l3 3 l5-5" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="36" y1="57" x2="48" y2="57" stroke="#1c2536" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="58" cy="57" r="12" fill="#34d399" stroke="#1c2536" stroke-width="2.4"/>
+    <path d="M53 57 l3.5 3.5 l6.5-6.5" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <rect x="754" y="326" width="304" height="38" rx="10" fill="#4aa3fa"/>
+  <text x="906.0" y="350.2" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">核实发布后新下游是否已生效</text>
+    <rect x="754" y="378" width="304" height="38" rx="10" fill="#4aa3fa"/>
+  <text x="906.0" y="402.2" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">排查旧服务上是否仍有残留调用</text>
+  </g>
+  <g id="layer-labels">
+    <text x="36" y="42" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18.0" font-weight="700" fill="#111827">同一次下单请求（并行调用两个下游）</text>
+    <text x="280.0" y="188.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#111827">订单服务（父 Span）</text>
+    <text x="142.0" y="412.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#111827">库存服务</text>
+    <text x="142.0" y="438.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.0" font-weight="500" fill="#15803d">父节点 = 订单</text>
+    <text x="418.0" y="412.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#111827">优惠券服务</text>
+    <text x="418.0" y="438.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.0" font-weight="500" fill="#15803d">父节点 = 订单</text>
+    <text x="176.0" y="234.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="600" fill="#111827">真实调用</text>
+    <text x="384.0" y="234.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="600" fill="#111827">真实调用</text>
+    <text x="280.0" y="392.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.0" font-weight="500" fill="#be185d">共享同一次 Trace</text>
+    <text x="280.0" y="414.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.8" font-weight="700" fill="#be185d">绝不互相误连线</text>
+    <text x="628" y="42" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18.0" font-weight="700" fill="#6d28d9">只按唯一父子匹配生成观测边</text>
+    <text x="906.0" y="214.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.8" font-weight="500" fill="#6d28d9">父记录缺失或冲突时宁可不画，绝不误导排障</text>
+    <text x="628" y="282" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18.0" font-weight="700" fill="#111827">登记依赖 vs 实际观测对照</text>
+    <text x="906.0" y="454.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.8" font-weight="500" fill="#334155">设计预期与线上真实调用同屏核对</text>
+    <text x="576.0" y="136.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="600" fill="#6d28d9">唯一匹配</text>
+    <text x="904.0" y="276.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="600" fill="#111827">同屏对照</text>
+  </g>
+</svg>

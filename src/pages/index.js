@@ -61,6 +61,16 @@ const baguModules = [
 // 项目数据（去掉 emoji 前缀）
 const projects = [
   {
+    id: 'insight-monitor',
+    title: '洞察者 AI 全链路监控',
+    subtitle: '让全链路拥有AI分析和监察的能力',
+    description: '洞察者 AI 全链路监控内置 50 份监控定义，覆盖微服务、数据库、中间件和网络设备。当同一服务的告警达到策略阈值，运维智能体就会调取指标、日志和调用链，生成附带原始记录引用的巡检报告。',
+    features: ['多协议分布式采集', '全链路追踪', '告警降噪', '智能体多轮调查', '自动巡检与研判', 'MCP 工具接入', '配置变更审批'],
+    image: '/img/insight-monitor/全链路监控架构.svg',
+    imageAlt: '洞察者全链路监控汇集分布式采集和应用遥测数据，按告警策略触发智能体巡检，支持回查原始证据',
+    links: [{ label: '查看项目详情', to: '/insight-monitor/overview/project-intro' }],
+  },
+  {
     id: 'super-agent',
     title: 'Nexus Agent 智能体项目',
     subtitle: '深入剖析 AI 底层与工程化落地',
@@ -336,7 +346,7 @@ export default function Home() {
   return (
     <Layout
       title="码力全开：Java技术知识库、AI大模型面试详解、高并发架构与生产级项目实战开发者学习平台"
-      description="码力全开提供200万+字Java技术知识库、AI大模型面试详解与8套生产级实战项目，系统覆盖Java基础、JVM、并发编程、Spring生态、数据库、高并发架构、数据中台与企业级智能体。内容结合核心原理、源码分析、系统设计、项目落地和面试准备，帮助开发者建立完整技术体系并持续积累可复用的工程实践经验。"
+      description="码力全开提供200万+字Java技术知识库、AI大模型面试详解与9套生产级实战项目，系统覆盖Java基础、JVM、并发编程、Spring生态、数据库、高并发架构、数据中台、企业级智能体与洞察者 AI 全链路监控。内容结合核心原理、源码分析、系统设计、项目落地和面试准备，帮助开发者建立完整技术体系并持续积累可复用的工程实践经验。"
     >
       <div className="home-page">
         <main>

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="580" viewBox="0 0 1120 580" role="img" aria-label="运维智能体只读巡检与取证">
+  <title>运维智能体只读巡检与取证</title>
+  <defs>
+    <marker id="arr-4b649c" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#4b649c"/>
+    </marker>
+    <marker id="arr-s-4b649c" viewBox="0 0 10 10" refX="1.8" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto">
+      <path d="M 9 1.5 L 1 5 L 9 8.5 z" fill="#4b649c"/>
+    </marker>
+    <marker id="arr-8b63d9" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#8b63d9"/>
+    </marker>
+    <marker id="arr-s-8b63d9" viewBox="0 0 10 10" refX="1.8" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto">
+      <path d="M 9 1.5 L 1 5 L 9 8.5 z" fill="#8b63d9"/>
+    </marker>
+    <marker id="arr-e9669a" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#e9669a"/>
+    </marker>
+    <marker id="arr-s-e9669a" viewBox="0 0 10 10" refX="1.8" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto">
+      <path d="M 9 1.5 L 1 5 L 9 8.5 z" fill="#e9669a"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g id="layer-boxes">
+    <rect x="32" y="54" width="196" height="488" rx="14" fill="#ffffff" stroke="#3b69b8" stroke-width="2" stroke-dasharray="9 6"/>
+    <rect x="478" y="148" width="224" height="258" rx="14" fill="#ffffff" stroke="#8b63d9" stroke-width="2" stroke-dasharray="9 6"/>
+    <rect x="918" y="54" width="174" height="186" rx="14" fill="#ffffff" stroke="#3b69b8" stroke-width="2" stroke-dasharray="9 6"/>
+    <rect x="918" y="344" width="174" height="198" rx="14" fill="#ffffff" stroke="#e9669a" stroke-width="2" stroke-dasharray="9 6"/>
+  </g>
+  <g id="layer-edges">
+    <path d="M 228.0 276.0 L 304.0 276.0" fill="none" stroke="#4b649c" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-4b649c)"/>
+    <path d="M 400.0 276.0 L 478.0 276.0" fill="none" stroke="#8b63d9" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-8b63d9)"/>
+    <path d="M 702.0 276.0 L 766.0 276.0" fill="none" stroke="#8b63d9" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-8b63d9)"/>
+    <path d="M 814.0 190.0 L 814.0 148.0 Q 814.0 138.0 824.0 138.0 L 918.0 138.0" fill="none" stroke="#4b649c" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-4b649c)"/>
+    <path d="M 814.0 360.0 L 814.0 424.0 Q 814.0 434.0 824.0 434.0 L 918.0 434.0" fill="none" stroke="#e9669a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-e9669a)"/>
+  </g>
+  <g id="layer-nodes">
+    <g transform="translate(95.0,79.0) scale(0.875)">
+    <circle cx="40" cy="40" r="28" fill="#60a5fa" stroke="#1c2536" stroke-width="2.5"/>
+    <circle cx="40" cy="40" r="21" fill="#ffffff" stroke="#1c2536" stroke-width="2.2"/>
+    <path d="M40 26 v14 l10 6" fill="none" stroke="#1c2536" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="40" cy="40" r="3.2" fill="#f87171" stroke="#1c2536" stroke-width="1.8"/>
+    </g>
+    <g transform="translate(95.0,235.0) scale(0.875)">
+    <circle cx="40" cy="40" r="28" fill="#fef3c7" stroke="#1c2536" stroke-width="2.5"/>
+    <path d="M22 48 a19 19 0 0 1 36 0" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+    <polygon points="44,16 27,42 39,42 35,64 54,36 42,36" fill="#fb923c" stroke="#1c2536" stroke-width="2.4" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(95.0,393.0) scale(0.875)">
+    <circle cx="40" cy="21" r="12" fill="#fed7aa" stroke="#1c2536" stroke-width="2.5"/>
+    <path d="M29 19 c2-7 20-7 22 0" fill="#334155" stroke="#1c2536" stroke-width="2.2"/>
+    <path d="M20 55 c0-12 9-19 20-19 s20 7 20 19" fill="#38bdf8" stroke="#1c2536" stroke-width="2.5"/>
+    <rect x="16" y="42" width="48" height="24" rx="4" fill="#e2e8f0" stroke="#1c2536" stroke-width="2.5"/>
+    <rect x="21" y="46" width="38" height="16" rx="2" fill="#bae6fd" stroke="#1c2536" stroke-width="1.8"/>
+    <circle cx="40" cy="54" r="3" fill="#2563eb"/>
+    <line x1="10" y1="68" x2="70" y2="68" stroke="#1c2536" stroke-width="3.2" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(310.0,234.0) scale(1.050)">
+    <path d="M40 9 L14 20 v19 c0 16 11 27 26 32 c15-5 26-16 26-32 v-19 Z" fill="#38bdf8" stroke="#1c2536" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M40 16 L21 24 v15 c0 12 8 20 19 24 c11-4 19-12 19-24 v-15 Z" fill="#e0f2fe"/>
+    <path d="M33 38 v-5 a7 7 0 0 1 14 0 v5" fill="none" stroke="#1c2536" stroke-width="2.6"/>
+    <rect x="29" y="38" width="22" height="16" rx="3.5" fill="#fbbf24" stroke="#1c2536" stroke-width="2.4"/>
+    <circle cx="40" cy="45" r="2.5" fill="#1c2536"/>
+    <line x1="40" y1="47.5" x2="40" y2="51" stroke="#1c2536" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(549.0,171.0) scale(1.025)">
+    <line x1="40" y1="10" x2="40" y2="21" stroke="#1c2536" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="40" cy="9" r="4.5" fill="#fbbf24" stroke="#1c2536" stroke-width="2.3"/>
+    <rect x="14" y="21" width="52" height="39" rx="11" fill="#818cf8" stroke="#1c2536" stroke-width="2.5"/>
+    <rect x="22" y="29" width="36" height="23" rx="6" fill="#e0f2fe" stroke="#1c2536" stroke-width="2.2"/>
+    <circle cx="32" cy="40" r="3.8" fill="#2563eb" stroke="#1c2536" stroke-width="1.6"/>
+    <circle cx="48" cy="40" r="3.8" fill="#2563eb" stroke="#1c2536" stroke-width="1.6"/>
+    <path d="M35 47 q5 3.5 10 0" fill="none" stroke="#1c2536" stroke-width="2.2" stroke-linecap="round"/>
+    <rect x="6" y="34" width="8" height="14" rx="3" fill="#fbbf24" stroke="#1c2536" stroke-width="2.2"/>
+    <rect x="66" y="34" width="8" height="14" rx="3" fill="#fbbf24" stroke="#1c2536" stroke-width="2.2"/>
+    <rect x="28" y="60" width="24" height="9" rx="4" fill="#cbd5e1" stroke="#1c2536" stroke-width="2.3"/>
+    </g>
+    <rect x="500" y="272" width="180" height="36" rx="10" fill="#4aa3fa"/>
+  <text x="590.0" y="295.6" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">告警 · 指标 · 日志</text>
+    <rect x="500" y="318" width="180" height="36" rx="10" fill="#4aa3fa"/>
+  <text x="590.0" y="341.6" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">Trace · 服务 · 拓扑</text>
+    <g transform="translate(772.0,234.0) scale(1.050)">
+    <path d="M40 9 L14 20 v19 c0 16 11 27 26 32 c15-5 26-16 26-32 v-19 Z" fill="#34d399" stroke="#1c2536" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M40 16 L21 24 v15 c0 12 8 20 19 24 c11-4 19-12 19-24 v-15 Z" fill="#dcfce7"/>
+    <path d="M29 40 l7.5 7.5 l15-15.5" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(965.0,82.0) scale(1.000)">
+    <rect x="15" y="14" width="44" height="56" rx="6" fill="#ffffff" stroke="#1c2536" stroke-width="2.5"/>
+    <rect x="27" y="8" width="20" height="12" rx="4" fill="#38bdf8" stroke="#1c2536" stroke-width="2.4"/>
+    <path d="M23 31 l3 3 l5-5" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="36" y1="31" x2="51" y2="31" stroke="#1c2536" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M23 44 l3 3 l5-5" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="36" y1="44" x2="51" y2="44" stroke="#1c2536" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M23 57 l3 3 l5-5" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="36" y1="57" x2="48" y2="57" stroke="#1c2536" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="58" cy="57" r="12" fill="#34d399" stroke="#1c2536" stroke-width="2.4"/>
+    <path d="M53 57 l3.5 3.5 l6.5-6.5" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g transform="translate(965.0,372.0) scale(1.000)">
+    <rect x="15" y="14" width="44" height="56" rx="6" fill="#fff7ed" stroke="#1c2536" stroke-width="2.5"/>
+    <rect x="27" y="8" width="20" height="12" rx="4" fill="#fb923c" stroke="#1c2536" stroke-width="2.4"/>
+    <line x1="24" y1="32" x2="50" y2="32" stroke="#1c2536" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="24" y1="44" x2="46" y2="44" stroke="#1c2536" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="24" y1="56" x2="40" y2="56" stroke="#1c2536" stroke-width="2.4" stroke-linecap="round"/>
+    <polygon points="58,42 44,68 72,68" fill="#fde047" stroke="#1c2536" stroke-width="2.4" stroke-linejoin="round"/>
+    <line x1="58" y1="51" x2="58" y2="58.5" stroke="#1c2536" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="58" cy="63" r="1.6" fill="#1c2536"/>
+    </g>
+  </g>
+  <g id="layer-labels">
+    <text x="130.0" y="42" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18.0" font-weight="700" fill="#111827">三类触发入口</text>
+    <text x="130.0" y="174.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#111827">定时巡检任务</text>
+    <text x="130.0" y="330.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#111827">自动研判策略</text>
+    <text x="130.0" y="490.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15.5" font-weight="700" fill="#111827">人工手动发起</text>
+    <text x="130.0" y="514.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="500" fill="#475569">巡检 / 研判 / 工作台</text>
+    <text x="352.0" y="212.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18.5" font-weight="700" fill="#111827">范围锁定</text>
+    <text x="352.0" y="344.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="500" fill="#334155">锁服务身份与时间窗</text>
+    <text x="590.0" y="136" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18.0" font-weight="700" fill="#111827">只读多轮取证</text>
+    <text x="590.0" y="384.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.0" font-weight="500" fill="#475569">全程只读 · 无写权限</text>
+    <text x="814.0" y="212.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18.5" font-weight="700" fill="#111827">引用核验</text>
+    <text x="814.0" y="344.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="500" fill="#334155">逐条核对 · 首败纠偏</text>
+    <text x="1005.0" y="42" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18.0" font-weight="700" fill="#111827">输出报告</text>
+    <text x="1005.0" y="192.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="500" fill="#15803d">事实 · 原因 · 建议</text>
+    <text x="1005.0" y="218.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#111827">点引用回查原记录</text>
+    <text x="1005.0" y="332" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18.0" font-weight="700" fill="#be185d">失败兜底</text>
+    <text x="1005.0" y="480.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#be185d">补查其余数据来源</text>
+    <text x="1005.0" y="506.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.2" font-weight="500" fill="#334155">保留已得线索与状态</text>
+    <text x="1005.0" y="528.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.0" font-weight="500" fill="#64748b">标明缺证或模型异常</text>
+    <text x="266.0" y="262.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15.5" font-weight="600" fill="#111827">排队</text>
+    <text x="439.0" y="262.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15.5" font-weight="600" fill="#6d28d9">授权范围</text>
+    <text x="734.0" y="262.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15.5" font-weight="600" fill="#6d28d9">结论</text>
+    <text x="866.0" y="124.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15.5" font-weight="600" fill="#111827">通过</text>
+    <text x="866.0" y="420.0" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15.5" font-weight="600" fill="#be185d">缺证/失败</text>
+  </g>
+</svg>
