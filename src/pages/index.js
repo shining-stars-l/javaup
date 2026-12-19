@@ -66,8 +66,8 @@ const projects = [
     subtitle: '让全链路拥有AI分析和监察的能力',
     description: '洞察者 AI 全链路监控内置 50 份监控定义，覆盖微服务、数据库、中间件和网络设备。当同一服务的告警达到策略阈值，运维智能体就会调取指标、日志和调用链，生成附带原始记录引用的巡检报告。',
     features: ['多协议分布式采集', '全链路追踪', '告警降噪', '智能体多轮调查', '自动巡检与研判', 'MCP 工具接入', '配置变更审批'],
-    image: '/img/insight-monitor/全链路监控架构.svg',
-    imageAlt: '洞察者全链路监控汇集分布式采集和应用遥测数据，按告警策略触发智能体巡检，支持回查原始证据',
+    image: '/img/insight-monitor/screenshots/watch-overview.png',
+    imageAlt: 'Watch 工作台首页，展示 practice-service 的健康状态、活动告警和近期 HTTP 探测数据',
     links: [{ label: '查看项目详情', to: '/insight-monitor/overview/project-intro' }],
   },
   {
