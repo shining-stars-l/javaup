@@ -188,42 +188,38 @@
 .baguModules {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 1rem;
-  max-width: 1100px;
-  margin: 0 auto 2.5rem;
+  gap: 0.875rem;
+  max-width: 1160px;
+  margin: 0 auto 2.75rem;
 }
 
 .baguModuleCard {
   background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  padding: 1.5rem 1rem;
+  border: 1px solid #e8edf3;
+  border-radius: 16px;
+  padding: 1.5rem 0.75rem 1.35rem;
   text-align: center;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
   cursor: pointer;
 }
 
 .baguModuleCard:hover {
-  border-color: #f97316;
-  box-shadow: 0 4px 16px rgba(249, 115, 22, 0.1);
+  border-color: #fdba74;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
 }
 
 /* AI 模块：尺寸与其他卡片一致，样式更醒目（克制版） */
 .baguModuleCardAi {
   position: relative;
   border: 1px solid #fdba74;
-  background: linear-gradient(135deg, #fff7ed 0%, #fff1f2 100%);
-  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  background: linear-gradient(180deg, #fff7ed 0%, #ffffff 100%);
 }
 
 .baguModuleCardAi:hover {
   border-color: #f97316;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(249, 115, 22, 0.18);
-}
-
-.baguModuleCardAi .baguModuleIcon {
-  color: #f97316 !important;
+  box-shadow: 0 10px 24px rgba(249, 115, 22, 0.16);
 }
 
 .baguModuleCardAi .baguModuleTitle {
@@ -234,29 +230,42 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  margin: 0 auto 0.6rem;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 0.85rem;
+  border-radius: 14px;
+  background: var(--icon-bg, #fff7ed);
   color: var(--icon-color, #f97316);
+  transition: transform 0.2s;
+}
+
+.baguModuleCard:hover .baguModuleIcon {
+  transform: scale(1.06);
 }
 
 .baguModuleIcon svg {
-  width: 32px;
-  height: 32px;
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.9;
 }
 
 .baguModuleTitle {
   font-size: 0.95rem;
   font-weight: 700;
   color: #1e293b;
-  margin: 0 0 0.25rem 0;
+  margin: 0 0 0.35rem 0;
 }
 
 .baguModuleDesc {
-  font-size: 0.8rem;
-  color: #94a3b8;
+  font-size: 0.78rem;
+  color: #8a99ad;
   margin: 0;
-  line-height: 1.4;
+  line-height: 1.6;
+}
+
+.baguModuleDesc span {
+  display: block;
+  white-space: nowrap;
 }
 
 /* 按钮组 + 公众号卡片 */
@@ -264,7 +273,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 2.5rem;
+  gap: 3rem;
   flex-wrap: wrap;
 }
 
@@ -272,68 +281,80 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 0.75rem;
-  max-width: 380px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.baguActions > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.7rem 1.1rem !important;
+  border-radius: 12px !important;
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  line-height: 1.2;
+  text-decoration: none;
+  box-shadow: none;
+  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.baguActions > a:hover {
+  transform: translateY(-1px);
+  text-decoration: none;
 }
 
 .baguBtnPrimary {
-  padding: 0.75rem 1.25rem;
-  font-weight: 600;
-  border-radius: 10px;
   background: #f97316 !important;
-  border-color: #f97316 !important;
-  color: #fff !important;
-  transition: background 0.2s, opacity 0.2s;
+  border: 1px solid #f97316 !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 16px rgba(249, 115, 22, 0.22) !important;
 }
 
 .baguBtnPrimary:hover {
   background: #ea580c !important;
-  opacity: 0.95;
-  color: #fff !important;
+  border-color: #ea580c !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 20px rgba(234, 88, 12, 0.26) !important;
 }
 
 .baguBtnOutline {
-  background: #fff;
-  border: 1.5px solid #f97316;
-  color: #1e293b;
-  padding: 0.75rem 1.25rem;
-  font-weight: 600;
-  border-radius: 10px;
-  transition: background 0.2s;
+  background: #ffffff !important;
+  border: 1px solid #fdba74 !important;
+  color: #1e293b !important;
 }
 
 .baguBtnOutline:hover {
-  background: #fff7ed;
+  background: #fff7ed !important;
+  border-color: #f97316 !important;
+  color: #1e293b !important;
 }
 
 .baguBtnContribute {
-  background: #fff;
-  border: 1.5px solid #e2e8f0;
-  color: #1e293b;
-  padding: 0.75rem 1.25rem;
-  font-weight: 600;
-  border-radius: 10px;
-  transition: border-color 0.2s, background 0.2s;
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #1e293b !important;
 }
 
 .baguBtnContribute:hover {
-  border-color: #f97316;
-  background: #fff7ed;
-  color: #1e293b;
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  color: #1e293b !important;
 }
 
 .baguBtnStar {
-  background: #fbbf24;
-  border: none;
-  color: #1e293b;
-  padding: 0.75rem 1.25rem;
-  font-weight: 600;
-  border-radius: 10px;
-  transition: background 0.2s;
+  background: linear-gradient(135deg, #fb923c 0%, #f59e0b 100%) !important;
+  border: 1px solid #f59e0b !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 16px rgba(245, 158, 11, 0.28) !important;
 }
 
 .baguBtnStar:hover {
-  background: #f59e0b;
-  color: #1e293b;
+  background: linear-gradient(135deg, #f97316 0%, #d97706 100%) !important;
+  border-color: #d97706 !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 20px rgba(234, 88, 12, 0.28) !important;
 }
 
 /* 公众号卡片 */
@@ -342,46 +363,54 @@
   align-items: center;
   gap: 1.25rem;
   background: #ffffff;
-  border: 1.5px solid #e2e8f0;
-  border-left: 4px solid #f97316;
-  padding: 1.25rem 1.5rem;
-  border-radius: 14px;
-  transition: box-shadow 0.2s;
+  border: 1px solid #e8edf3;
+  padding: 1rem 1.5rem 1rem 1rem;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: box-shadow 0.2s, border-color 0.2s;
 }
 
 .wechatCard:hover {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  border-color: #e2e8f0;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07);
 }
 
 .wechatCardImg {
-  width: 110px;
-  height: 110px;
-  border-radius: 10px;
+  width: 104px;
+  height: 104px;
+  padding: 6px;
+  border: 1px solid #eef2f7;
+  border-radius: 12px;
+  background: #ffffff;
+  object-fit: contain;
   flex-shrink: 0;
 }
 
 .wechatCardInfo {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 0.25rem;
 }
 
 .wechatCardTitle {
-  font-size: 0.95rem;
-  color: #64748b;
+  font-size: 0.8rem;
+  color: #8a99ad;
   font-weight: 500;
+  letter-spacing: 0.02em;
 }
 
 .wechatCardName {
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   color: #f97316;
   font-weight: 800;
+  line-height: 1.3;
 }
 
 .wechatCardDesc {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   color: #94a3b8;
   font-weight: 400;
+  line-height: 1.55;
 }
 
 /* =====================

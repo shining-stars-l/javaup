@@ -49,13 +49,13 @@ const Icons = {
 
 // 超级八股文知识模块配置（SVG 图标替代 emoji）
 const baguModules = [
-  { icon: Icons.Coffee, title: 'Java核心', desc: '基础语法、集合、IO、并发、JVM', color: '#ef4444' },
-  { icon: Icons.Database, title: '数据库', desc: 'MySQL、Redis深度剖析', color: '#06b6d4' },
-  { icon: Icons.Globe, title: '框架中间件', desc: 'Spring、MQ、ES、Netty', color: '#3b82f6' },
-  { icon: Icons.Network, title: '分布式架构', desc: '微服务、分库分表、事务', color: '#22c55e' },
-  { icon: Icons.Cpu, title: '基础内功', desc: '操作系统、网络、数据结构', color: '#eab308' },
-  { icon: Icons.Target, title: '方案设计', desc: '秒杀、缓存、限流熔断', color: '#a855f7' },
-  { icon: Icons.Sparkles, title: 'AI 大模型', desc: 'Agent、RAG、MCP、提示工程', color: '#f97316', highlight: true },
+  { icon: Icons.Coffee, title: 'Java核心', desc: ['基础语法 · 集合', '并发 · JVM'], color: '#ef4444', bg: '#fef2f2' },
+  { icon: Icons.Database, title: '数据库', desc: ['MySQL · Redis', '深度剖析'], color: '#0ea5e9', bg: '#f0f9ff' },
+  { icon: Icons.Globe, title: '框架中间件', desc: ['Spring · MQ', 'ES · Netty'], color: '#3b82f6', bg: '#eff6ff' },
+  { icon: Icons.Network, title: '分布式架构', desc: ['微服务 · 事务', '分库分表'], color: '#10b981', bg: '#ecfdf5' },
+  { icon: Icons.Cpu, title: '基础内功', desc: ['操作系统 · 网络', '数据结构'], color: '#f59e0b', bg: '#fffbeb' },
+  { icon: Icons.Target, title: '方案设计', desc: ['秒杀 · 缓存', '限流熔断'], color: '#8b5cf6', bg: '#f5f3ff' },
+  { icon: Icons.Sparkles, title: 'AI 大模型', desc: ['Agent · RAG', 'MCP · 提示词'], color: '#f97316', bg: '#fff7ed', highlight: true },
 ];
 
 // 项目数据（去掉 emoji 前缀）
@@ -223,11 +223,15 @@ function BaguSection() {
             const IconComp = mod.icon;
             return (
               <div key={idx} className={clsx(styles.baguModuleCard, { [styles.baguModuleCardAi]: mod.highlight })}>
-                <span className={styles.baguModuleIcon} style={{ '--icon-color': mod.color }}>
-                  <IconComp />
+                <span className={styles.baguModuleIcon} style={{ '--icon-color': mod.color, '--icon-bg': mod.bg }}>
+                  <IconComp aria-hidden="true" />
                 </span>
                 <h3 className={styles.baguModuleTitle}>{mod.title}</h3>
-                <p className={styles.baguModuleDesc}>{mod.desc}</p>
+                <p className={styles.baguModuleDesc}>
+                  {mod.desc.map((line, i) => (
+                    <span key={i}>{line}</span>
+                  ))}
+                </p>
               </div>
             );
           })}
