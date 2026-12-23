@@ -10,7 +10,7 @@ import VipInline from '@site/src/components/VipInline';
 
 ## 系统管理入口
 
-[返回功能使用总览](<01-Watch 功能使用总览.md>) · [Agent 模型](#agent-模型) · [系统设置](#系统设置) · [账号与令牌](#账号与令牌)
+[返回功能使用总览](<01-Watch 功能使用总览.md>) · [Agent 模型](#agent-模型)
 
 用管理员账号登录，在左侧「系统管理」可以配置 Agent 使用的模型、Watch 的全局设置，以及人员账号和程序令牌。
 
