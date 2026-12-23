@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="31.5.3">
+  <diagram name="应用遥测接入到指标、日志、链路与状态页协同排障全景" id="ch04-07-observability-panorama">
+    <mxGraphModel dx="2560" dy="1740" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="2500" pageHeight="1700" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- 标题 -->
+        <mxCell id="title" value="应用遥测接入到指标、日志、调用链与状态页协同排障全景" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=36;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="2440" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="串联第 15 ～ 17 章：标准化遥测与短任务双网关稳接入 → 按统一服务身份对齐四维分析视角实现逐层下钻排障 → 驱动首页值守、看板、巡检矩阵与对外状态页" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="30" y="76" width="2440" height="36" as="geometry" />
+        </mxCell>
+
+        <!-- 左列：标准化双接入网关 -->
+        <mxCell id="col_in" value="一、应用遥测与指标双接入（第 15 章）" style="swimlane;startSize=54;rounded=1;arcSize=3;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=23;fontStyle=1;fontColor=#1E3A8A;align=left;spacingLeft=16;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="30" y="130" width="640" height="1530" as="geometry" />
+        </mxCell>
+
+        <mxCell id="in_otlp" value="&lt;b&gt;OpenTelemetry 双协议网关（HTTP + gRPC）&lt;/b&gt;&lt;br&gt;&lt;br&gt;• 零改写私有格式，挂标准探针直接上报&lt;br&gt;  日志、分布式调用链与性能指标&lt;br&gt;• 专用遥测令牌鉴权，支持绑定指定服务身份，&lt;br&gt;  严防测试环境流量串进生产服务&lt;br&gt;• 入口并发与速率双限流，拦截放行全记审计&lt;br&gt;• 落库前脱敏截断长报文，有序行锁防游标乱序" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#1E3A8A;align=left;spacingLeft=16;spacingRight=14;spacing=8;" vertex="1" parent="col_in">
+          <mxGeometry x="25" y="90" width="590" height="585" as="geometry" />
+        </mxCell>
+
+        <mxCell id="in_push" value="&lt;b&gt;Pushgateway 短任务指标推送&lt;/b&gt;&lt;br&gt;&lt;br&gt;• 专为定时批处理、离线脚本等短生命周期作业设计&lt;br&gt;• 带内容摘要防重机制，避免反复落库静态快照&lt;br&gt;• 后台提供接入状态验证，配置完成立刻确认通畅" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#064E3B;align=left;spacingLeft=16;spacingRight=14;spacing=8;" vertex="1" parent="col_in">
+          <mxGeometry x="25" y="750" width="590" height="395" as="geometry" />
+        </mxCell>
+
+        <mxCell id="in_mon" value="&lt;b&gt;与主动监控采样数据贯通&lt;/b&gt;&lt;br&gt;主动探测采回的指标同样汇入多源探索，&lt;br&gt;实现“站外探测 + 站内遥测”同屏联动" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#78350F;align=left;spacingLeft=16;spacingRight=14;spacing=8;" vertex="1" parent="col_in">
+          <mxGeometry x="25" y="1220" width="590" height="270" as="geometry" />
+        </mxCell>
+
+        <!-- 中列：按统一服务身份对齐的四维下钻排障 -->
+        <mxCell id="col_ana" value="二、统一服务身份与四维逐层排障（第 16～17 章）" style="swimlane;startSize=54;rounded=1;arcSize=3;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=23;fontStyle=1;fontColor=#4C1D95;align=left;spacingLeft=16;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="840" y="130" width="840" height="1530" as="geometry" />
+        </mxCell>
+
+        <mxCell id="an_id" value="&lt;b&gt;统一服务身份对齐基准：服务名 · 环境 · 命名空间&lt;/b&gt;（把指标、拓扑、链路与日志拧成同一条时间轴）" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#7C3AED;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#4C1D95;align=center;spacing=8;" vertex="1" parent="col_ana">
+          <mxGeometry x="25" y="75" width="790" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="an_1" value="&lt;b&gt;① 多源指标统一探索与组合公式&lt;/b&gt;&lt;br&gt;• 统一查询主动采样、Pushgateway 与 OTLP 三类指标并支持保存常用查询&lt;br&gt;• 先对齐时间桶与标签再算加减乘除公式；分母缺失或除零保留断口不填 0" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#064E3B;align=left;spacingLeft=16;spacingRight=14;spacing=8;" vertex="1" parent="col_ana">
+          <mxGeometry x="25" y="200" width="790" height="240" as="geometry" />
+        </mxCell>
+
+        <mxCell id="an_2" value="&lt;b&gt;② 服务目录、RED 绩效对照与真实观测拓扑&lt;/b&gt;&lt;br&gt;• 汇总服务实体目录与候选治理，高峰与正常时段并排对照请求数 / 错误率 / P95&lt;br&gt;• 仅按真实父子跨服务调用画拓扑边，同屏核对预期依赖与发版真实流量" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#1E3A8A;align=left;spacingLeft=16;spacingRight=14;spacing=8;" vertex="1" parent="col_ana">
+          <mxGeometry x="25" y="520" width="790" height="250" as="geometry" />
+        </mxCell>
+
+        <mxCell id="an_3" value="&lt;b&gt;③ 分布式调用链搜索与跨服务瀑布图&lt;/b&gt;&lt;br&gt;• 按服务、接口、错误状态和耗时区间筛选 Trace，看耗时分布直方图拎出慢请求&lt;br&gt;• 展开跨服务时间轴瀑布图，一眼追清多出来的耗时究竟卡在哪个接口或下游环节" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7C3AED;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#4C1D95;align=left;spacingLeft=16;spacingRight=14;spacing=8;" vertex="1" parent="col_ana">
+          <mxGeometry x="25" y="850" width="790" height="255" as="geometry" />
+        </mxCell>
+
+        <mxCell id="an_4" value="&lt;b&gt;④ 应用日志多维检索、实时流与防误删审计&lt;/b&gt;&lt;br&gt;• 顺着同一追踪号直达慢请求当时的报错日志，支持实时推送流与结构化聚合分析&lt;br&gt;• 误报敏感日志支持带锁与审计的手工清理，同时同步联动 AI 证据标为过期" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#78350F;align=left;spacingLeft=16;spacingRight=14;spacing=8;" vertex="1" parent="col_ana">
+          <mxGeometry x="25" y="1185" width="790" height="260" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ean_12" value="发现 P95 / 错误率飙升 → 缩范围" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1D4ED8;strokeWidth=3;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#1D4ED8;labelBackgroundColor=#F5F3FF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="col_ana" source="an_1" target="an_2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ean_23" value="点拓扑边 / 异常接口 → 查慢请求" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=3;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#6D28D9;labelBackgroundColor=#F5F3FF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="col_ana" source="an_2" target="an_3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ean_34" value="按同一追踪号 → 翻当时异常日志" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=3;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#B45309;labelBackgroundColor=#F5F3FF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="col_ana" source="an_3" target="an_4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 右列：四类值守与对外展示面 -->
+        <mxCell id="col_ui" value="三、值守展示与对外同步（第 17 章）" style="swimlane;startSize=54;rounded=1;arcSize=3;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=23;fontStyle=1;fontColor=#065F46;align=left;spacingLeft=16;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="1840" y="130" width="630" height="1530" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ui_1" value="&lt;b&gt;首页值守概览&lt;/b&gt;&lt;br&gt;• 浓缩全局监控健康度、活跃告警与&lt;br&gt;  核心服务态势，登录首屏秒懂线上状态" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#064E3B;align=left;spacingLeft=16;spacingRight=14;spacing=8;" vertex="1" parent="col_ui">
+          <mxGeometry x="25" y="120" width="580" height="250" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ui_2" value="&lt;b&gt;自定义可视化看板&lt;/b&gt;&lt;br&gt;• 自由拼装多源指标曲线与状态卡片&lt;br&gt;• 保存时带乐观锁版本控制，防多人覆盖" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#064E3B;align=left;spacingLeft=16;spacingRight=14;spacing=8;" vertex="1" parent="col_ui">
+          <mxGeometry x="25" y="455" width="580" height="255" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ui_3" value="&lt;b&gt;Bulletin 实时巡检卡片&lt;/b&gt;&lt;br&gt;• 横向铺开同组主机或接口关键指标矩阵&lt;br&gt;• 大促值守与早会过盘一眼发现掉队节点" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0D9488;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#115E59;align=left;spacingLeft=16;spacingRight=14;spacing=8;" vertex="1" parent="col_ui">
+          <mxGeometry x="25" y="795" width="580" height="255" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ui_4" value="&lt;b&gt;对外公开状态页与故障公告&lt;/b&gt;&lt;br&gt;• 实时映射核心组件状态，支持发布排障进展&lt;br&gt;• 业务方与客户自助查阅，减少反复追问内耗" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#78350F;align=left;spacingLeft=16;spacingRight=14;spacing=8;" vertex="1" parent="col_ui">
+          <mxGeometry x="25" y="1140" width="580" height="265" as="geometry" />
+        </mxCell>
+
+        <!-- 跨列主连线（宽 170px 左右双走廊，全部零交叉、独立锚点） -->
+        <mxCell id="x_in1" value="日志 / 链路 / 指标" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1D4ED8;strokeWidth=3.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#1D4ED8;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" edge="1" parent="1" source="in_otlp" target="col_ana">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-22" as="offset" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="x_in2" value="短任务指标" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=3.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#047857;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.619;entryDx=0;entryDy=0;" edge="1" parent="1" source="in_push" target="col_ana">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-22" as="offset" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="x_in3" value="主动采样指标" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=3;dashed=1;dashPattern=8 6;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#B45309;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.885;entryDx=0;entryDy=0;" edge="1" parent="1" source="in_mon" target="col_ana">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-22" as="offset" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="x_out1" value="汇聚态势" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=3;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#047857;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.16;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="col_ana" target="ui_1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-22" as="offset" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="x_out2" value="公式曲线" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=3;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#047857;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.38;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="col_ana" target="ui_2">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-22" as="offset" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="x_out3" value="巡检指标" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=3;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#0F766E;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.602;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="col_ana" target="ui_3">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-22" as="offset" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="x_out4" value="对外状态同步" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=3;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#B45309;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.831;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="col_ana" target="ui_4">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-22" as="offset" /></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

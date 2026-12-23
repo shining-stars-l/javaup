@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="31.5.3">
+  <diagram name="多源告警汇聚、四重降噪过滤与多渠道投递闭环" id="ch04-06-alert-noise-delivery">
+    <mxGraphModel dx="2560" dy="1740" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="2500" pageHeight="1700" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- 标题 -->
+        <mxCell id="title" value="多源告警统一汇聚、四重降噪过滤与多渠道异步投递闭环" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=36;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="2440" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="串联第 12 ～ 14 章：四类告警入口统一收口 → 告警中心完整留存逐实例证据 → 通知层做四重过滤与分组收敛让群里清静 → 异步租约多渠道送达并独立联动 AI 研判与状态页" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="30" y="76" width="2440" height="36" as="geometry" />
+        </mxCell>
+
+        <!-- 左列：四大告警来源 -->
+        <mxCell id="col_src" value="一、四大告警来源（第 12～13 章）" style="swimlane;startSize=54;rounded=1;arcSize=3;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=23;fontStyle=1;fontColor=#1E3A8A;align=left;spacingLeft=16;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="30" y="130" width="600" height="1530" as="geometry" />
+        </mxCell>
+
+        <mxCell id="as_1" value="&lt;b&gt;① 主动监控采样告警&lt;/b&gt;&lt;br&gt;• 生效边界过滤历史旧采样，杜绝误报&lt;br&gt;• 连续命中状态机过滤偶发网络抖动&lt;br&gt;• 支持可复用的多目标指标策略模板" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#1E3A8A;align=left;spacingLeft=14;spacingRight=12;spacing=8;" vertex="1" parent="col_src">
+          <mxGeometry x="25" y="85" width="550" height="275" as="geometry" />
+        </mxCell>
+
+        <mxCell id="as_2" value="&lt;b&gt;② 应用日志告警&lt;/b&gt;&lt;br&gt;• 实时单条游标扫描：抓致命报错秒级响应&lt;br&gt;• 周期窗口分组聚合：抓短时报错激增趋势&lt;br&gt;• 按服务身份与环境维度精准筛选" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#064E3B;align=left;spacingLeft=14;spacingRight=12;spacing=8;" vertex="1" parent="col_src">
+          <mxGeometry x="25" y="425" width="550" height="275" as="geometry" />
+        </mxCell>
+
+        <mxCell id="as_3" value="&lt;b&gt;③ PromQL 周期指标告警&lt;/b&gt;&lt;br&gt;• 捕捉错误率飙升、P95 翻倍等计算型异常&lt;br&gt;• 非阻塞并发查询 + 配置版本护栏&lt;br&gt;• 窗口查询抖动自动重试，不丢告警状态" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7C3AED;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#4C1D95;align=left;spacingLeft=14;spacingRight=12;spacing=8;" vertex="1" parent="col_src">
+          <mxGeometry x="25" y="765" width="550" height="275" as="geometry" />
+        </mxCell>
+
+        <mxCell id="as_4" value="&lt;b&gt;④ 11 类外部告警系统接入&lt;/b&gt;&lt;br&gt;• 对接 Alertmanager、Grafana、Zabbix 及云厂商&lt;br&gt;• 专用外部告警令牌鉴权，统一成标准模型&lt;br&gt;• 幂等回执去重审计，重复推送不刷出重复单" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#78350F;align=left;spacingLeft=14;spacingRight=12;spacing=8;" vertex="1" parent="col_src">
+          <mxGeometry x="25" y="1105" width="550" height="285" as="geometry" />
+        </mxCell>
+
+        <mxCell id="as_tip" value="入口协议各不相同，落库后全部讲同一种标准语言" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=2;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#1E3A8A;align=center;spacing=8;" vertex="1" parent="col_src">
+          <mxGeometry x="25" y="1425" width="550" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- 中列：统一告警中心 + 通知四重降噪 -->
+        <mxCell id="col_mid" value="二、告警中心留全证据 &amp; 通知层四重降噪（第 12、14 章）" style="swimlane;startSize=54;rounded=1;arcSize=3;html=1;fillColor=#FFF1F2;strokeColor=#DC2626;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=23;fontStyle=1;fontColor=#991B1B;align=left;spacingLeft=16;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="800" y="130" width="760" height="1530" as="geometry" />
+        </mxCell>
+
+        <mxCell id="md_ctr" value="&lt;b&gt;统一告警中心（库里留全、绝不粗暴丢弃）&lt;/b&gt;&lt;br&gt;• 完整留存每台实例各自的告警记录与触发证据样本&lt;br&gt;• 支持多维筛选统计、人工确认、记录处理结论与自动/手动恢复&lt;br&gt;• 状态变化同步写入实时事件流，驱动告警中心页面即时刷新" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#DC2626;strokeWidth=3;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#991B1B;align=left;spacingLeft=16;spacingRight=14;spacing=8;" vertex="1" parent="col_mid">
+          <mxGeometry x="30" y="85" width="700" height="275" as="geometry" />
+        </mxCell>
+
+        <mxCell id="md_snap" value="&lt;b&gt;降噪入口：拍下标签快照&lt;/b&gt;&lt;br&gt;固定当下业务标签与级别，后续改规则不影响在途路由判定" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#78350F;align=left;spacingLeft=16;spacingRight=14;spacing=8;" vertex="1" parent="col_mid">
+          <mxGeometry x="30" y="455" width="700" height="135" as="geometry" />
+        </mxCell>
+
+        <mxCell id="md_flt" value="&lt;b&gt;通知路由四重降噪过滤（群里清静 · 决策全留痕）&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;① 维护窗口静默&lt;/b&gt;：一次性与周期发版维护窗口内静默不扰民&lt;br&gt;&lt;b&gt;② 高优先级抑制&lt;/b&gt;：上游机房/数据库故障自动抑制下游连锁告警&lt;br&gt;&lt;b&gt;③ 路由标签匹配&lt;/b&gt;：按业务线、环境与告警级别分派对应值班群&lt;br&gt;&lt;b&gt;④ 分组收敛与周期提醒&lt;/b&gt;：短窗口合并多台实例为一条汇总消息，&lt;br&gt;   未恢复则按周期温和提醒；所有静默与抑制原因落库备查" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=3;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#78350F;align=left;spacingLeft=16;spacingRight=14;spacing=8;" vertex="1" parent="col_mid">
+          <mxGeometry x="30" y="675" width="700" height="445" as="geometry" />
+        </mxCell>
+
+        <mxCell id="md_sep" value="&lt;b&gt;关键边界区分：通知分组 ≠ AI 自动研判&lt;/b&gt;&lt;br&gt;• 通知分组面向值班群，目标是防刷屏；&lt;br&gt;• AI 自动研判是独立策略路径，只有同一服务在观察窗内达到&lt;br&gt;  异常门槛且不在冷却期时才唤起只读智能体汇总排障，不瞎烧模型" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#4C1D95;align=left;spacingLeft=16;spacingRight=14;spacing=8;" vertex="1" parent="col_mid">
+          <mxGeometry x="30" y="1205" width="700" height="295" as="geometry" />
+        </mxCell>
+
+        <mxCell id="emd_12" value="进入通知管道" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=3;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#B45309;labelBackgroundColor=#FFF1F2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="col_mid" source="md_ctr" target="md_snap">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="emd_23" value="逐关过滤收敛" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=3;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#B45309;labelBackgroundColor=#FFF1F2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="col_mid" source="md_snap" target="md_flt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 右列：异步租约投递、多渠道与独立协同 -->
+        <mxCell id="col_del" value="三、异步投递、六类渠道与联动（第 14、17、19 章）" style="swimlane;startSize=54;rounded=1;arcSize=3;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=23;fontStyle=1;fontColor=#065F46;align=left;spacingLeft=16;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="1730" y="130" width="740" height="1530" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dl_side" value="&lt;b&gt;独立协同出口（不经过通知静默拦截）&lt;/b&gt;&lt;br&gt;• 公开状态页：实时映射组件故障与恢复进展&lt;br&gt;• 告警爆发 AI 自动研判：达窗口门槛与冷却条件&lt;br&gt;  自动触发只读智能体先行取证出报告" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#7C3AED;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#4C1D95;align=left;spacingLeft=16;spacingRight=14;spacing=8;" vertex="1" parent="col_del">
+          <mxGeometry x="30" y="85" width="680" height="275" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dl_eng" value="&lt;b&gt;异步租约投递引擎&lt;/b&gt;&lt;br&gt;• 后台独立消费待发通知，绝不拖慢告警计算&lt;br&gt;• 租约防多节点重复发送，渠道限流或闪断自动退避重试&lt;br&gt;• 凭据只写脱敏校验，真实返回状态全量记入投递回执" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=3;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#064E3B;align=left;spacingLeft=16;spacingRight=14;spacing=8;" vertex="1" parent="col_del">
+          <mxGeometry x="30" y="545" width="680" height="310" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dl_ch" value="&lt;b&gt;六类值班触达渠道&lt;/b&gt;&lt;br&gt;&lt;br&gt;• 通用 Webhook（演示服务可直接查看真实回执）&lt;br&gt;• 邮件（SMTP 加密投递）&lt;br&gt;• 飞书 · 企业微信 · 钉钉群机器人&lt;br&gt;• 短信通道（关键故障强触达）" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#064E3B;align=left;spacingLeft=16;spacingRight=14;spacing=8;" vertex="1" parent="col_del">
+          <mxGeometry x="30" y="965" width="680" height="365" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dl_foot" value="收口目标：值班群清爽防刷屏 · 故障不漏发 · 排障证据齐全" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=2;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#065F46;align=center;spacing=8;" vertex="1" parent="col_del">
+          <mxGeometry x="30" y="1390" width="680" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edl_ec" value="多渠道协议适配" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=3.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#047857;labelBackgroundColor=#ECFDF5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="col_del" source="dl_eng" target="dl_ch">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 跨列主连线（四条入线按嵌套 L 阶梯从左到右排轨：as_1 最左 668，as_4 最右 768，数学级零交叉） -->
+        <mxCell id="x_a1_c" value="采样告警" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1D4ED8;strokeWidth=3;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#1D4ED8;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.2;entryDx=0;entryDy=0;" edge="1" parent="1" source="as_1" target="md_ctr">
+          <mxGeometry x="0.3" y="0" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="668" y="352" />
+              <mxPoint x="668" y="270" />
+            </Array>
+            <mxPoint x="0" y="-20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="x_a2_c" value="日志告警" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=3;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#047857;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.42;entryDx=0;entryDy=0;" edge="1" parent="1" source="as_2" target="md_ctr">
+          <mxGeometry x="-0.2" y="0" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="702" y="692" />
+              <mxPoint x="702" y="330" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="x_a3_c" value="指标告警" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=3;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#6D28D9;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.65;entryDx=0;entryDy=0;" edge="1" parent="1" source="as_3" target="md_ctr">
+          <mxGeometry x="-0.3" y="0" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="735" y="1032" />
+              <mxPoint x="735" y="394" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="x_a4_c" value="外部告警" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=3;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#B45309;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.86;entryDx=0;entryDy=0;" edge="1" parent="1" source="as_4" target="md_ctr">
+          <mxGeometry x="-0.4" y="0" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="768" y="1377" />
+              <mxPoint x="768" y="452" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="x_c_side" value="驱动状态与研判" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=3;dashed=1;dashPattern=8 6;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#6D28D9;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="md_ctr" target="dl_side">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-22" as="offset" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="x_f_eng" value="入异步投递队列" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=3.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#047857;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.68;entryDx=0;entryDy=0;" edge="1" parent="1" source="md_flt" target="dl_eng">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1645" y="916" />
+              <mxPoint x="1645" y="886" />
+            </Array>
+            <mxPoint x="0" y="-22" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,9 @@
+{
+  "label": "告警规则计算与告警生命周期",
+  "position": 12,
+  "collapsed": false,
+  "link": {
+    "type": "generated-index",
+    "slug": "/insight-monitor/alert-engine"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "label": "日志、PromQL与外部告警",
+  "position": 13,
+  "collapsed": false,
+  "link": {
+    "type": "generated-index",
+    "slug": "/insight-monitor/alert-sources"
+  }
+}

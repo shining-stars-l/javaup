@@ -4,6 +4,7 @@ import clsx from 'clsx';
 import styles from './index.module.css';
 
 const PROJECTS = [
+  'Watch Agent 监控智能体',  
   'Nexus Agent AI 智能体',
   'Nexus Agent Pro 完全版',
   'Agent Up Memory',

@@ -1,0 +1,9 @@
+{
+  "label": "OTLP遥测接入与落库",
+  "position": 15,
+  "collapsed": false,
+  "link": {
+    "type": "generated-index",
+    "slug": "/insight-monitor/telemetry-ingestion"
+  }
+}

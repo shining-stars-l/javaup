@@ -1,0 +1,681 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="980" viewBox="0 0 1500 980" role="img" aria-label="洞察者 AI 全链路监控首页宣传图：多协议分布式采集、OpenTelemetry 全链路追踪、事件一致性中枢、多源告警降噪、运维智能体只读取证防幻觉、双向 MCP 与人工变更审批">
+  <title>洞察者 AI 全链路监控全景宣传图</title>
+  <style id="watch-promo-motion" type="text/css">
+    /* Smooth directional flow along main pipeline arrows (period = 16: 9 + 7) */
+    .flow-edge {
+      animation: watch-flow-16 0.92s linear infinite;
+      animation-delay: var(--flow-delay, 0s);
+      will-change: stroke-dashoffset;
+    }
+    .flow-edge-slow {
+      animation: watch-flow-16 1.22s linear infinite;
+      animation-delay: var(--flow-delay, 0s);
+      will-change: stroke-dashoffset;
+    }
+    @keyframes watch-flow-16 {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -16; }
+    }
+
+    /* Gentle independent float on inner icon groups (never overrides outer translate/scale) */
+    .w-float {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: watch-icon-float var(--float-dur, 4.2s) ease-in-out infinite;
+      animation-delay: var(--float-delay, 0s);
+      will-change: transform;
+    }
+    .w-float-alt {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: watch-icon-float-alt var(--float-dur, 4.6s) ease-in-out infinite;
+      animation-delay: var(--float-delay, -1.5s);
+      will-change: transform;
+    }
+    .w-float-hero {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: watch-hero-float 3.5s ease-in-out infinite;
+      will-change: transform;
+    }
+    @keyframes watch-icon-float {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+      45% { transform: translate(0px, -4.5px) rotate(1.1deg); }
+      75% { transform: translate(0px, -1.5px) rotate(-0.6deg); }
+    }
+    @keyframes watch-icon-float-alt {
+      0%, 100% { transform: translate(0px, 0.5px) rotate(0deg); }
+      45% { transform: translate(0px, -4px) rotate(-1.1deg); }
+      75% { transform: translate(0px, -1.5px) rotate(0.7deg); }
+    }
+    @keyframes watch-hero-float {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(0px, -5.5px) scale(1.035); }
+    }
+
+    /* Subtle breathing glow on the two central focal hubs */
+    .hub-glow-blue {
+      animation: watch-glow-blue 3.4s ease-in-out infinite;
+      will-change: filter;
+    }
+    .hub-glow-violet {
+      animation: watch-glow-violet 3.0s ease-in-out infinite;
+      animation-delay: -1.4s;
+      will-change: filter;
+    }
+    @keyframes watch-glow-blue {
+      0%, 100% { filter: drop-shadow(0 2px 6px rgba(59, 130, 246, 0.10)); }
+      50% { filter: drop-shadow(0 5px 18px rgba(59, 130, 246, 0.28)); }
+    }
+    @keyframes watch-glow-violet {
+      0%, 100% { filter: drop-shadow(0 3px 8px rgba(124, 58, 237, 0.15)); }
+      50% { filter: drop-shadow(0 6px 24px rgba(124, 58, 237, 0.36)); }
+    }
+
+    /* Subtle pulse on live signal dots */
+    .w-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: watch-dot-pulse 2.2s ease-in-out infinite;
+    }
+    @keyframes watch-dot-pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.65; transform: scale(1.18); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .flow-edge,
+      .flow-edge-slow,
+      .w-float,
+      .w-float-alt,
+      .w-float-hero,
+      .hub-glow-blue,
+      .hub-glow-violet,
+      .w-pulse {
+        animation: none !important;
+      }
+    }
+  </style>
+
+  <defs>
+    <!-- Soft vertical gradients for showcase cards -->
+    <linearGradient id="bg-blue-soft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f3f8ff"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="bg-hub-blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ecf5ff"/>
+      <stop offset="55%" stop-color="#f7fbff"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="bg-violet-soft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7f3ff"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="bg-hero-violet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f1e9ff"/>
+      <stop offset="52%" stop-color="#f9f6ff"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="bg-amber-soft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff9ed"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="bg-teal-soft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ecfcf8"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="bg-rose-soft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff4f8"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+
+    <!-- Accent pill gradients -->
+    <linearGradient id="pill-blue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="pill-violet" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#6d28d9"/>
+    </linearGradient>
+    <linearGradient id="pill-teal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+
+    <!-- Directional arrow markers -->
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#3b69b8"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#e11d74"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#6366f1"/>
+    </marker>
+    <marker id="arr-mini" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto">
+      <path d="M 1.5 2 L 8.5 5 L 1.5 8 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arr-mini-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto">
+      <path d="M 1.5 2 L 8.5 5 L 1.5 8 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="arr-mini-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto">
+      <path d="M 1.5 2 L 8.5 5 L 1.5 8 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-mini-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto">
+      <path d="M 1.5 2 L 8.5 5 L 1.5 8 z" fill="#6366f1"/>
+    </marker>
+  </defs>
+
+  <!-- Crisp pure white canvas -->
+  <rect width="1500" height="980" fill="#ffffff"/>
+
+  <!-- =========================================================
+       LAYER 1: DASHED CONTAINERS (BALANCED 3-COLUMN ARCHITECTURE)
+       Col 1: x=34..404 (w=370) | Gap: 122 | Col 2: x=526..974 (w=448) | Gap: 122 | Col 3: x=1096..1466 (w=370)
+       ========================================================= -->
+  <g id="layer-boxes">
+    <!-- L1: 服务发现与分布式采集 -->
+    <rect x="34" y="54" width="370" height="248" rx="16" fill="url(#bg-blue-soft)" stroke="#3b69b8" stroke-width="2.2" stroke-dasharray="10 6"/>
+
+    <!-- L2: 应用遥测与全链路追踪 -->
+    <rect x="34" y="362" width="370" height="232" rx="16" fill="url(#bg-blue-soft)" stroke="#3b69b8" stroke-width="2.2" stroke-dasharray="10 6"/>
+
+    <!-- L3: 人工复核与变更审批 -->
+    <rect x="34" y="654" width="370" height="292" rx="16" fill="url(#bg-rose-soft)" stroke="#e11d74" stroke-width="2.2" stroke-dasharray="10 6"/>
+
+    <!-- C1: 统一可观测底座与事件中枢 (Focal Hub 1) -->
+    <rect class="hub-glow-blue" x="526" y="54" width="448" height="330" rx="18" fill="url(#bg-hub-blue)" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="10 6"/>
+
+    <!-- C2: 运维智能体闭环 (Hero Focal Hub 2) -->
+    <rect class="hub-glow-violet" x="526" y="508" width="448" height="438" rx="18" fill="url(#bg-hero-violet)" stroke="#7c3aed" stroke-width="2.6" stroke-dasharray="10 6"/>
+
+    <!-- R1: 多源告警降噪与通知 -->
+    <rect x="1096" y="54" width="370" height="258" rx="16" fill="url(#bg-violet-soft)" stroke="#8b63d9" stroke-width="2.2" stroke-dasharray="10 6"/>
+
+    <!-- R2: 自动研判与定时巡检 -->
+    <rect x="1096" y="388" width="370" height="222" rx="16" fill="url(#bg-amber-soft)" stroke="#8b63d9" stroke-width="2.2" stroke-dasharray="10 6"/>
+
+    <!-- R3: 双向 MCP 工具互联 -->
+    <rect x="1096" y="676" width="370" height="270" rx="16" fill="url(#bg-teal-soft)" stroke="#0d9488" stroke-width="2.2" stroke-dasharray="10 6"/>
+  </g>
+
+  <!-- =========================================================
+       LAYER 2: FLOWING ANIMATED CONNECTORS (ZERO CROSSINGS)
+       ========================================================= -->
+  <g id="layer-edges">
+    <!-- 1. L1 -> C1: 采样结果 -->
+    <path class="flow-edge" style="--flow-delay: 0s;"
+          d="M 404 176 L 519 176"
+          fill="none" stroke="#3b69b8" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="9 7" marker-end="url(#arr-blue)"/>
+
+    <!-- 2. L2 -> C1: 三信号上报 -->
+    <path class="flow-edge" style="--flow-delay: -0.25s;"
+          d="M 404 438 L 438 438 Q 448 438 448 428 L 448 308 Q 448 298 458 298 L 519 298"
+          fill="none" stroke="#3b69b8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7" marker-end="url(#arr-blue)"/>
+
+    <!-- 3. C1 -> R1: 放行规则 -->
+    <path class="flow-edge" style="--flow-delay: -0.45s;"
+          d="M 974 182 L 1089 182"
+          fill="none" stroke="#3b69b8" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="9 7" marker-end="url(#arr-blue)"/>
+
+    <!-- 4. R1 -> R2: 新告警入组 (right x=1352, well clear of R2 title on left) -->
+    <path class="flow-edge" style="--flow-delay: -0.65s;"
+          d="M 1352 312 L 1352 381"
+          fill="none" stroke="#7c3aed" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="9 7" marker-end="url(#arr-violet)"/>
+
+    <!-- 5. R2 -> C2: 策略触发 -->
+    <path class="flow-edge" style="--flow-delay: -0.85s;"
+          d="M 1096 558 L 981 558"
+          fill="none" stroke="#7c3aed" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="9 7" marker-end="url(#arr-violet)"/>
+
+    <!-- 6. C2 -> C1: 限定范围只读取证 (upward at x=798, well clear of C2 title on left) -->
+    <path class="flow-edge-slow" style="--flow-delay: -0.35s;"
+          d="M 798 508 L 798 391"
+          fill="none" stroke="#7c3aed" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="9 7" marker-end="url(#arr-violet)"/>
+
+    <!-- 7a. C2 -> R3: 挂载外部工具 (top arrow ->) -->
+    <path class="flow-edge-slow" style="--flow-delay: -0.15s;"
+          d="M 974 786 L 1089 786"
+          fill="none" stroke="#0d9488" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="9 7" marker-end="url(#arr-teal)"/>
+
+    <!-- 7b. R3 -> C2: 外部客户端只读接入 (bottom arrow <-) -->
+    <path class="flow-edge-slow" style="--flow-delay: -0.75s;"
+          d="M 1096 836 L 981 836"
+          fill="none" stroke="#6366f1" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="9 7" marker-end="url(#arr-indigo)"/>
+
+    <!-- 8. C2 -> L3: 报告 / 草稿 -->
+    <path class="flow-edge" style="--flow-delay: -0.55s;"
+          d="M 526 812 L 411 812"
+          fill="none" stroke="#3b69b8" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="9 7" marker-end="url(#arr-blue)"/>
+
+    <!-- 9. L3 -> C1: 回查原始证据 (rose loop, x=490 strictly below L2 & left of C2 -> ZERO crossings) -->
+    <path class="flow-edge-slow" style="--flow-delay: -0.9s;"
+          d="M 404 708 L 480 708 Q 490 708 490 698 L 490 452 Q 490 442 500 442 L 628 442 Q 638 442 638 432 L 638 391"
+          fill="none" stroke="#e11d74" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7" marker-end="url(#arr-rose)"/>
+  </g>
+
+  <!-- =========================================================
+       LAYER 3: REFINED CUSTOM VECTOR ICONS & HIGHLIGHT PILLS
+       ========================================================= -->
+  <g id="layer-nodes">
+
+    <!-- ==================== L1: 服务发现与分布式采集 ==================== -->
+    <!-- Icon L1-a: Radar Service Discovery -->
+    <g transform="translate(88, 66) scale(1.06)">
+      <g class="w-float" style="--float-dur: 4.4s; --float-delay: -0.2s;">
+        <circle cx="40" cy="40" r="28" fill="#e0f2fe" stroke="#1c2536" stroke-width="2.5"/>
+        <circle cx="40" cy="40" r="19" fill="#bae6fd" stroke="#1c2536" stroke-width="2" stroke-dasharray="4 3"/>
+        <circle cx="40" cy="40" r="10" fill="#7dd3fc" stroke="#1c2536" stroke-width="2"/>
+        <path d="M40 12v56M12 40h56" stroke="#38bdf8" stroke-width="1.6"/>
+        <path d="M40 40 L60 20" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="40" cy="40" r="4.5" fill="#2563eb" stroke="#1c2536" stroke-width="2"/>
+        <circle class="w-pulse" cx="57" cy="23" r="5" fill="#fbbf24" stroke="#1c2536" stroke-width="2.2"/>
+        <circle cx="24" cy="28" r="4.5" fill="#34d399" stroke="#1c2536" stroke-width="2.2"/>
+        <circle cx="54" cy="54" r="4.5" fill="#f87171" stroke="#1c2536" stroke-width="2.2"/>
+      </g>
+    </g>
+    <path d="M 192 108 L 244 108" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="4 4" stroke-linecap="round" marker-end="url(#arr-mini)"/>
+    <!-- Icon L1-b: Distributed Collector Pool (Server + Heartbeat) -->
+    <g transform="translate(260, 65) scale(1.08)">
+      <g class="w-float-alt" style="--float-dur: 4.1s; --float-delay: -1.4s;">
+        <rect x="12" y="12" width="44" height="17" rx="4" fill="#60a5fa" stroke="#1c2536" stroke-width="2.5"/>
+        <rect x="12" y="33" width="44" height="17" rx="4" fill="#38bdf8" stroke="#1c2536" stroke-width="2.5"/>
+        <rect x="12" y="54" width="44" height="14" rx="4" fill="#bae6fd" stroke="#1c2536" stroke-width="2.5"/>
+        <circle cx="21" cy="20.5" r="2.6" fill="#fde047" stroke="#1c2536" stroke-width="1.6"/>
+        <circle cx="21" cy="41.5" r="2.6" fill="#4ade80" stroke="#1c2536" stroke-width="1.6"/>
+        <circle cx="21" cy="61" r="2.4" fill="#fb923c" stroke="#1c2536" stroke-width="1.6"/>
+        <line x1="30" y1="20.5" x2="48" y2="20.5" stroke="#1c2536" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="30" y1="41.5" x2="48" y2="41.5" stroke="#1c2536" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="58" cy="54" r="15" fill="#ffffff" stroke="#1c2536" stroke-width="2.4"/>
+        <circle cx="58" cy="54" r="11.5" fill="#dcfce7"/>
+        <path d="M47 54 h4.5 l2.5-6.5 l4 13 l3-8.5 l2 2 h5" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <!-- L1 Icon Captions -->
+    <text x="130" y="168" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#475569">自动发现纳管</text>
+    <text x="304" y="168" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#475569">分布式采集池</text>
+    <!-- L1 Highlight Pills -->
+    <rect x="56" y="186" width="326" height="42" rx="11" fill="url(#pill-blue)"/>
+    <text x="219" y="213" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#ffffff">50 套模板 · Nacos / DNS 纳管</text>
+    <rect x="56" y="242" width="326" height="42" rx="11" fill="#e0f2fe" stroke="#bae6fd" stroke-width="1.2"/>
+    <text x="219" y="269" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0c4a6e">虚拟线程 · 跨网段租约防脏写</text>
+
+    <!-- ==================== L2: 应用遥测与全链路追踪 ==================== -->
+    <!-- Icon L2-a: OTLP Telemetry Window -->
+    <g transform="translate(88, 370) scale(1.06)">
+      <g class="w-float" style="--float-dur: 4.5s; --float-delay: -0.9s;">
+        <rect x="10" y="18" width="52" height="46" rx="6" fill="#ffffff" stroke="#1c2536" stroke-width="2.5"/>
+        <path d="M10 28 h52 v-4 a6 6 0 0 0 -6 -6 h-40 a6 6 0 0 0 -6 6 z" fill="#fbbf24" stroke="#1c2536" stroke-width="2.5"/>
+        <circle cx="18" cy="23" r="1.8" fill="#1c2536"/>
+        <circle cx="24" cy="23" r="1.8" fill="#1c2536"/>
+        <circle cx="30" cy="23" r="1.8" fill="#1c2536"/>
+        <rect x="17" y="34" width="28" height="14" rx="3" fill="#e0f2fe" stroke="#1c2536" stroke-width="2"/>
+        <text x="31" y="45" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.2" font-weight="800" fill="#1c2536">OTLP</text>
+        <rect x="17" y="52" width="12" height="5" rx="2" fill="#f87171" stroke="#1c2536" stroke-width="1.6"/>
+        <rect x="33" y="52" width="12" height="5" rx="2" fill="#34d399" stroke="#1c2536" stroke-width="1.6"/>
+        <circle cx="60" cy="26" r="12" fill="#38bdf8" stroke="#1c2536" stroke-width="2.4"/>
+        <path d="M55 26 l3.5 3.5 l6.5-7" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <path d="M 192 414 L 244 414" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="4 4" stroke-linecap="round" marker-end="url(#arr-mini)"/>
+    <!-- Icon L2-b: Real Service Topology -->
+    <g transform="translate(260, 372) scale(1.06)">
+      <g class="w-float-alt" style="--float-dur: 4.3s; --float-delay: -2.1s;">
+        <line x1="22" y1="24" x2="58" y2="24" stroke="#1c2536" stroke-width="2.5"/>
+        <line x1="22" y1="24" x2="40" y2="56" stroke="#1c2536" stroke-width="2.5"/>
+        <line x1="58" y1="24" x2="40" y2="56" stroke="#1c2536" stroke-width="2.5"/>
+        <circle cx="22" cy="24" r="11" fill="#38bdf8" stroke="#1c2536" stroke-width="2.5"/>
+        <circle cx="58" cy="24" r="11" fill="#34d399" stroke="#1c2536" stroke-width="2.5"/>
+        <circle cx="40" cy="56" r="12" fill="#fbbf24" stroke="#1c2536" stroke-width="2.5"/>
+        <path d="M18 24 h8 M22 20 v8" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M54 24 h8" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="40" cy="56" r="4.5" fill="#ffffff" stroke="#1c2536" stroke-width="1.8"/>
+      </g>
+    </g>
+    <!-- L2 Icon Captions -->
+    <text x="130" y="468" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#475569">OTLP 三信号</text>
+    <text x="304" y="468" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#475569">真实服务拓扑</text>
+    <!-- L2 Highlight Pills -->
+    <rect x="56" y="484" width="326" height="42" rx="11" fill="#e0f2fe" stroke="#bae6fd" stroke-width="1.2"/>
+    <text x="219" y="511" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0c4a6e">指标 · 日志 · Trace 一体关联</text>
+    <rect x="56" y="538" width="326" height="42" rx="11" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.2"/>
+    <text x="219" y="565" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#312e81">唯一父子防误连 · 慢请求下钻</text>
+
+    <!-- ==================== L3: 人工复核与变更审批 ==================== -->
+    <!-- Icon L3-a: Engineer reviewing on laptop -->
+    <g transform="translate(88, 666) scale(1.06)">
+      <g class="w-float" style="--float-dur: 4.5s; --float-delay: -0.6s;">
+        <circle cx="40" cy="21" r="12" fill="#fed7aa" stroke="#1c2536" stroke-width="2.5"/>
+        <path d="M29 19 c2-7 20-7 22 0" fill="#334155" stroke="#1c2536" stroke-width="2.2"/>
+        <path d="M20 55 c0-12 9-19 20-19 s20 7 20 19" fill="#38bdf8" stroke="#1c2536" stroke-width="2.5"/>
+        <rect x="16" y="42" width="48" height="24" rx="4" fill="#e2e8f0" stroke="#1c2536" stroke-width="2.5"/>
+        <rect x="21" y="46" width="38" height="16" rx="2" fill="#bae6fd" stroke="#1c2536" stroke-width="1.8"/>
+        <circle cx="40" cy="54" r="3" fill="#2563eb"/>
+        <line x1="10" y1="68" x2="70" y2="68" stroke="#1c2536" stroke-width="3.2" stroke-linecap="round"/>
+      </g>
+    </g>
+    <path d="M 192 710 L 244 710" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="4 4" stroke-linecap="round" marker-end="url(#arr-mini)"/>
+    <!-- Icon L3-b: Approved Checklist -->
+    <g transform="translate(260, 666) scale(1.06)">
+      <g class="w-float-alt" style="--float-dur: 4.2s; --float-delay: -2.0s;">
+        <rect x="15" y="14" width="44" height="56" rx="6" fill="#ffffff" stroke="#1c2536" stroke-width="2.5"/>
+        <rect x="27" y="8" width="20" height="12" rx="4" fill="#38bdf8" stroke="#1c2536" stroke-width="2.4"/>
+        <path d="M23 31 l3 3 l5-5" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="36" y1="31" x2="51" y2="31" stroke="#1c2536" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M23 44 l3 3 l5-5" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="36" y1="44" x2="51" y2="44" stroke="#1c2536" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M23 57 l3 3 l5-5" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="36" y1="57" x2="48" y2="57" stroke="#1c2536" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="58" cy="57" r="12" fill="#34d399" stroke="#1c2536" stroke-width="2.4"/>
+        <path d="M53 57 l3.5 3.5 l6.5-6.5" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <!-- L3 Icon Captions -->
+    <text x="130" y="762" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#475569">人工复核证据</text>
+    <text x="304" y="762" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#475569">变更审批生效</text>
+    <!-- L3 Highlight Pills -->
+    <rect x="56" y="778" width="326" height="42" rx="11" fill="#fce7f3" stroke="#fbcfe8" stroke-width="1.2"/>
+    <text x="219" y="805" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#9d174d">点引用直达原始采样 / Span</text>
+    <rect x="56" y="832" width="326" height="42" rx="11" fill="url(#pill-blue)"/>
+    <text x="219" y="859" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#ffffff">AI 起草 → 管理员预览批准</text>
+    <rect x="56" y="886" width="326" height="42" rx="11" fill="#dcfce7" stroke="#bbf7d0" stroke-width="1.2"/>
+    <text x="219" y="913" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#166534">原生落库生效 · 全程审批审计</text>
+
+    <!-- ==================== C1: 统一可观测底座与事件中枢 ==================== -->
+    <!-- Icon C1-a: Local Outbox & Storage DB -->
+    <g transform="translate(566, 70) scale(1.06)">
+      <g class="w-float" style="--float-dur: 4.6s; --float-delay: -0.4s;">
+        <path d="M16 20 v40 c0 6.5 10.7 11 24 11 s24-4.5 24-11 v-40" fill="#60a5fa" stroke="#1c2536" stroke-width="2.5"/>
+        <ellipse cx="40" cy="20" rx="24" ry="9" fill="#93c5fd" stroke="#1c2536" stroke-width="2.5"/>
+        <path d="M16 34 c0 6 10.7 10 24 10 s24-4 24-10" fill="none" stroke="#1c2536" stroke-width="2.3"/>
+        <path d="M16 48 c0 6 10.7 10 24 10 s24-4 24-10" fill="none" stroke="#1c2536" stroke-width="2.3"/>
+        <circle cx="25" cy="30" r="2.2" fill="#fde047"/>
+        <circle cx="25" cy="44" r="2.2" fill="#fde047"/>
+        <circle cx="25" cy="58" r="2.2" fill="#fde047"/>
+      </g>
+    </g>
+    <!-- Icon C1-b: Redis Streams / Kafka Dual-Engine Emblem -->
+    <g transform="translate(704, 70) scale(1.06)">
+      <g class="w-float-alt" style="--float-dur: 4.0s; --float-delay: -1.6s;">
+        <polygon points="24,18 39,24 24,30 9,24" fill="#f87171" stroke="#1c2536" stroke-width="2.1" stroke-linejoin="round"/>
+        <polygon points="9,24 24,30 24,38 9,32" fill="#ef4444" stroke="#1c2536" stroke-width="2.1" stroke-linejoin="round"/>
+        <polygon points="39,24 24,30 24,38 39,32" fill="#dc2626" stroke="#1c2536" stroke-width="2.1" stroke-linejoin="round"/>
+        <polygon points="9,36 24,42 24,50 9,44" fill="#ef4444" stroke="#1c2536" stroke-width="2.1" stroke-linejoin="round"/>
+        <polygon points="39,36 24,42 24,50 39,44" fill="#b91c1c" stroke="#1c2536" stroke-width="2.1" stroke-linejoin="round"/>
+        <polygon points="9,48 24,54 24,62 9,56" fill="#dc2626" stroke="#1c2536" stroke-width="2.1" stroke-linejoin="round"/>
+        <polygon points="39,48 24,54 24,62 39,56" fill="#991b1b" stroke="#1c2536" stroke-width="2.1" stroke-linejoin="round"/>
+        <circle cx="24" cy="24" r="2.2" fill="#ffffff"/>
+        <line x1="57" y1="39" x2="57" y2="19" stroke="#1c2536" stroke-width="2.6"/>
+        <line x1="57" y1="39" x2="57" y2="59" stroke="#1c2536" stroke-width="2.6"/>
+        <line x1="57" y1="39" x2="72" y2="27" stroke="#1c2536" stroke-width="2.6"/>
+        <line x1="57" y1="39" x2="72" y2="51" stroke="#1c2536" stroke-width="2.6"/>
+        <circle cx="57" cy="39" r="7.5" fill="#ffffff" stroke="#1c2536" stroke-width="2.5"/>
+        <circle cx="57" cy="39" r="3.2" fill="#0284c7"/>
+        <circle cx="57" cy="18" r="5.5" fill="#38bdf8" stroke="#1c2536" stroke-width="2.2"/>
+        <circle cx="57" cy="60" r="5.5" fill="#38bdf8" stroke="#1c2536" stroke-width="2.2"/>
+        <circle cx="72" cy="26" r="5.5" fill="#7dd3fc" stroke="#1c2536" stroke-width="2.2"/>
+        <circle cx="72" cy="52" r="5.5" fill="#7dd3fc" stroke="#1c2536" stroke-width="2.2"/>
+      </g>
+    </g>
+    <!-- Icon C1-c: Live Observability Dashboard & Explorer -->
+    <g transform="translate(852, 70) scale(1.06)">
+      <g class="w-float" style="--float-dur: 4.3s; --float-delay: -2.4s;">
+        <rect x="8" y="14" width="64" height="44" rx="7" fill="#ffffff" stroke="#1c2536" stroke-width="2.5"/>
+        <path d="M8 25 h64 v-5 a6 6 0 0 0 -6 -6 h-52 a6 6 0 0 0 -6 6 z" fill="#38bdf8" stroke="#1c2536" stroke-width="2.4"/>
+        <circle cx="17" cy="19.5" r="2" fill="#ffffff"/>
+        <circle cx="24" cy="19.5" r="2" fill="#fde047"/>
+        <circle cx="31" cy="19.5" r="2" fill="#4ade80"/>
+        <rect x="16" y="42" width="7" height="10" rx="1.5" fill="#93c5fd" stroke="#1c2536" stroke-width="1.6"/>
+        <rect x="26" y="36" width="7" height="16" rx="1.5" fill="#60a5fa" stroke="#1c2536" stroke-width="1.6"/>
+        <rect x="36" y="39" width="7" height="13" rx="1.5" fill="#34d399" stroke="#1c2536" stroke-width="1.6"/>
+        <path d="M47 48 l6-11 l6 6 l7-12" fill="none" stroke="#7c3aed" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="66" cy="31" r="3" fill="#fb923c" stroke="#1c2536" stroke-width="1.5"/>
+        <path d="M33 58 l-3 9 h20 l-3-9 Z" fill="#cbd5e1" stroke="#1c2536" stroke-width="2.3" stroke-linejoin="round"/>
+        <line x1="24" y1="67" x2="56" y2="67" stroke="#1c2536" stroke-width="2.8" stroke-linecap="round"/>
+      </g>
+    </g>
+    <!-- C1 Icon Captions -->
+    <text x="608" y="176" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#1e293b">本地消息表</text>
+    <text x="750" y="176" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#1e293b">双引擎分发</text>
+    <text x="894" y="176" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#1e293b">看板与探索</text>
+    <!-- C1 Highlight Pills -->
+    <rect x="550" y="196" width="400" height="46" rx="12" fill="url(#pill-blue)"/>
+    <text x="750" y="225.2" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#ffffff">Redis Streams / Kafka · 先落库再算规则</text>
+    <rect x="550" y="256" width="400" height="46" rx="12" fill="#e0f2fe" stroke="#bae6fd" stroke-width="1.2"/>
+    <text x="750" y="285.2" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0c4a6e">四阶段状态机 + 回执 · 幂等不丢消息</text>
+    <rect x="550" y="316" width="400" height="46" rx="12" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.2"/>
+    <text x="750" y="345.2" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#312e81">PromQL 探索 · 日志检索 · 高峰对照</text>
+
+    <!-- ==================== C2: 运维智能体核心闭环 (HERO SPOTLIGHT) ==================== -->
+    <!-- Top-right highlight badge inside C2 -->
+    <rect x="836" y="520" width="120" height="28" rx="14" fill="#ede9fe" stroke="#c4b5fd" stroke-width="1.2"/>
+    <text x="896" y="539" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="800" fill="#6d28d9">AI 核心亮点</text>
+
+    <!-- Icon C2-a: Scope-Lock Shield -->
+    <g transform="translate(562, 556) scale(1.06)">
+      <g class="w-float" style="--float-dur: 4.2s; --float-delay: -0.5s;">
+        <path d="M40 9 L14 20 v19 c0 16 11 27 26 32 c15-5 26-16 26-32 v-19 Z" fill="#38bdf8" stroke="#1c2536" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M40 16 L21 24 v15 c0 12 8 20 19 24 c11-4 19-12 19-24 v-15 Z" fill="#e0f2fe"/>
+        <path d="M33 38 v-5 a7 7 0 0 1 14 0 v5" fill="none" stroke="#1c2536" stroke-width="2.6"/>
+        <rect x="29" y="38" width="22" height="16" rx="3.5" fill="#fbbf24" stroke="#1c2536" stroke-width="2.4"/>
+        <circle cx="40" cy="45" r="2.5" fill="#1c2536"/>
+        <line x1="40" y1="47.5" x2="40" y2="51" stroke="#1c2536" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+    </g>
+    <path d="M 656 598 L 688 598" fill="none" stroke="#a78bfa" stroke-width="2.4" stroke-dasharray="4 4" stroke-linecap="round" marker-end="url(#arr-mini-violet)"/>
+    <!-- Icon C2-b: HERO AI Ops Robot -->
+    <g transform="translate(698, 542) scale(1.26)">
+      <g class="w-float-hero">
+        <line x1="40" y1="10" x2="40" y2="21" stroke="#1c2536" stroke-width="2.5" stroke-linecap="round"/>
+        <circle class="w-pulse" cx="40" cy="9" r="4.8" fill="#fbbf24" stroke="#1c2536" stroke-width="2.2"/>
+        <rect x="14" y="21" width="52" height="39" rx="11" fill="#818cf8" stroke="#1c2536" stroke-width="2.4"/>
+        <rect x="22" y="29" width="36" height="23" rx="6" fill="#e0f2fe" stroke="#1c2536" stroke-width="2.1"/>
+        <circle cx="32" cy="40" r="3.8" fill="#2563eb" stroke="#1c2536" stroke-width="1.5"/>
+        <circle cx="48" cy="40" r="3.8" fill="#2563eb" stroke="#1c2536" stroke-width="1.5"/>
+        <path d="M35 47 q5 3.5 10 0" fill="none" stroke="#1c2536" stroke-width="2.1" stroke-linecap="round"/>
+        <rect x="6" y="34" width="8" height="14" rx="3" fill="#fbbf24" stroke="#1c2536" stroke-width="2.1"/>
+        <rect x="66" y="34" width="8" height="14" rx="3" fill="#fbbf24" stroke="#1c2536" stroke-width="2.1"/>
+        <rect x="28" y="60" width="24" height="9" rx="4" fill="#cbd5e1" stroke="#1c2536" stroke-width="2.2"/>
+      </g>
+    </g>
+    <path d="M 810 598 L 842 598" fill="none" stroke="#a78bfa" stroke-width="2.4" stroke-dasharray="4 4" stroke-linecap="round" marker-end="url(#arr-mini-violet)"/>
+    <!-- Icon C2-c: Verified Evidence Shield -->
+    <g transform="translate(854, 556) scale(1.06)">
+      <g class="w-float-alt" style="--float-dur: 4.4s; --float-delay: -1.8s;">
+        <path d="M40 9 L14 20 v19 c0 16 11 27 26 32 c15-5 26-16 26-32 v-19 Z" fill="#34d399" stroke="#1c2536" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M40 16 L21 24 v15 c0 12 8 20 19 24 c11-4 19-12 19-24 v-15 Z" fill="#dcfce7"/>
+        <path d="M29 40 l7.5 7.5 l15-15.5" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <!-- C2 Icon Captions -->
+    <text x="604" y="664" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15.5" font-weight="800" fill="#1e293b">范围锁定</text>
+    <text x="604" y="685" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="500" fill="#64748b">全程只读无写权</text>
+    <text x="749" y="664" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="800" fill="#5b21b6">多轮取证调查</text>
+    <text x="749" y="685" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="500" fill="#64748b">告警·指标·日志·Trace</text>
+    <text x="896" y="664" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15.5" font-weight="800" fill="#1e293b">引用核验</text>
+    <text x="896" y="685" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="500" fill="#64748b">首败纠偏防幻觉</text>
+
+    <!-- Soft separator inside C2 -->
+    <line x1="554" y1="704" x2="946" y2="704" stroke="#e9d5ff" stroke-width="1.5"/>
+
+    <!-- C2 Hero Banner Pill -->
+    <rect x="550" y="720" width="400" height="46" rx="12" fill="url(#pill-violet)"/>
+    <text x="750" y="749.2" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17.5" font-weight="700" fill="#ffffff">只读多轮取证 · 结论绑定原始引用</text>
+
+    <!-- C2 2x2 Crisp Highlight Sub-Cards (echoing Agent-Up-Memory hub cards) -->
+    <!-- Tile 1: Top-Left -->
+    <rect x="550" y="782" width="192" height="66" rx="12" fill="#ffffff" stroke="#ddd6fe" stroke-width="1.5"/>
+    <circle cx="570" cy="804" r="5" fill="#7c3aed"/>
+    <text x="583" y="810" text-anchor="start" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="800" fill="#4c1d95">锁范围防越权</text>
+    <text x="566" y="835" text-anchor="start" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="500" fill="#64748b">锁服务身份与时间窗</text>
+
+    <!-- Tile 2: Top-Right -->
+    <rect x="758" y="782" width="192" height="66" rx="12" fill="#ffffff" stroke="#bae6fd" stroke-width="1.5"/>
+    <circle cx="778" cy="804" r="5" fill="#0284c7"/>
+    <text x="791" y="810" text-anchor="start" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="800" fill="#0c4a6e">多轮交互工作台</text>
+    <text x="774" y="835" text-anchor="start" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="500" fill="#64748b">连续追问 · 展示工具</text>
+
+    <!-- Tile 3: Bottom-Left -->
+    <rect x="550" y="862" width="192" height="66" rx="12" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.5"/>
+    <circle cx="570" cy="884" r="5" fill="#16a34a"/>
+    <text x="583" y="890" text-anchor="start" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="800" fill="#166534">逐条引用核验</text>
+    <text x="566" y="915" text-anchor="start" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="500" fill="#64748b">拦截编造 · 首败纠偏</text>
+
+    <!-- Tile 4: Bottom-Right -->
+    <rect x="758" y="862" width="192" height="66" rx="12" fill="#ffffff" stroke="#fde68a" stroke-width="1.5"/>
+    <circle cx="778" cy="884" r="5" fill="#d97706"/>
+    <text x="791" y="890" text-anchor="start" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="800" fill="#92400e">缺证透明兜底</text>
+    <text x="774" y="915" text-anchor="start" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="500" fill="#64748b">补查线索 · 如实标明</text>
+
+    <!-- ==================== R1: 多源告警降噪与通知 ==================== -->
+    <!-- Icon R1-a: Alert Bell -->
+    <g transform="translate(1130, 70) scale(0.98)">
+      <g class="w-float" style="--float-dur: 4.0s; --float-delay: -0.3s;">
+        <path d="M40 12 c-12 0-20 8.5-20 20 v12 l-6 8 h52 l-6-8 v-12 c0-11.5-8-20-20-20z" fill="#fbbf24" stroke="#1c2536" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M32 52 a8 8 0 0 0 16 0" fill="#f59e0b" stroke="#1c2536" stroke-width="2.5"/>
+        <circle cx="40" cy="10" r="3.5" fill="#f59e0b" stroke="#1c2536" stroke-width="2.2"/>
+        <circle class="w-pulse" cx="58" cy="22" r="11" fill="#f87171" stroke="#1c2536" stroke-width="2.4"/>
+        <path d="M58 17 v5.5 M58 26.5 v0.5" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/>
+      </g>
+    </g>
+    <!-- Icon R1-b: Filter Funnel -->
+    <g transform="translate(1242, 70) scale(0.98)">
+      <g class="w-float-alt" style="--float-dur: 4.4s; --float-delay: -1.7s;">
+        <polygon points="12,16 68,16 48,44 48,66 32,60 32,44" fill="#38bdf8" stroke="#1c2536" stroke-width="2.5" stroke-linejoin="round"/>
+        <ellipse cx="40" cy="16" rx="28" ry="6" fill="#bae6fd" stroke="#1c2536" stroke-width="2.5"/>
+        <circle cx="32" cy="28" r="3.5" fill="#fde047" stroke="#1c2536" stroke-width="1.5"/>
+        <circle cx="46" cy="30" r="3.5" fill="#f87171" stroke="#1c2536" stroke-width="1.5"/>
+      </g>
+    </g>
+    <!-- Icon R1-c: Multi-channel (Feishu/WeCom/Email) -->
+    <g transform="translate(1354, 70) scale(0.98)">
+      <g class="w-float" style="--float-dur: 4.2s; --float-delay: -2.6s;">
+        <circle cx="22" cy="28" r="15" fill="#38bdf8" stroke="#1c2536" stroke-width="2"/>
+        <path d="M16 24 l13 3 l-4 4 l3 5 l-10-4 l3-3 z" fill="#ffffff"/>
+        <circle cx="56" cy="28" r="15" fill="#22c55e" stroke="#1c2536" stroke-width="2"/>
+        <ellipse cx="53" cy="26" rx="7" ry="5.5" fill="#ffffff"/>
+        <ellipse cx="60" cy="31" rx="6" ry="4.8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+        <rect x="24" y="48" width="32" height="22" rx="4" fill="#2563eb" stroke="#1c2536" stroke-width="2.2"/>
+        <path d="M25 50 l15 11 l15-11" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <!-- R1 Icon Captions -->
+    <text x="1169" y="168" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#475569">多源规则</text>
+    <text x="1281" y="168" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#475569">四重降噪</text>
+    <text x="1393" y="168" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#475569">多渠道通知</text>
+    <!-- R1 Highlight Pills -->
+    <rect x="1118" y="188" width="326" height="44" rx="11" fill="#f3e8ff" stroke="#ddd6fe" stroke-width="1.2"/>
+    <text x="1281" y="216" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#5b21b6">静默 · 抑制 · 标签分组收敛</text>
+    <rect x="1118" y="246" width="326" height="44" rx="11" fill="#e0f2fe" stroke="#bae6fd" stroke-width="1.2"/>
+    <text x="1281" y="274" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#0c4a6e">群内不刷屏 · 库内留全 · 状态页</text>
+
+    <!-- ==================== R2: 自动研判与定时巡检 ==================== -->
+    <!-- Icon R2-a: Lightning Auto-Triage Policy -->
+    <g transform="translate(1152, 401) scale(1.02)">
+      <g class="w-float" style="--float-dur: 3.9s; --float-delay: -0.8s;">
+        <circle cx="40" cy="40" r="28" fill="#fef3c7" stroke="#1c2536" stroke-width="2.5"/>
+        <path d="M22 48 a19 19 0 0 1 36 0" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+        <polygon points="44,16 27,42 39,42 35,64 54,36 42,36" fill="#fb923c" stroke="#1c2536" stroke-width="2.4" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <!-- Subtle vertical divider between R2 icons -->
+    <line x1="1281" y1="418" x2="1281" y2="480" stroke="#e9d5ff" stroke-width="2" stroke-dasharray="4 4"/>
+    <!-- Icon R2-b: Scheduled Patrol Clock -->
+    <g transform="translate(1322, 401) scale(1.02)">
+      <g class="w-float-alt" style="--float-dur: 4.5s; --float-delay: -2.2s;">
+        <circle cx="40" cy="40" r="28" fill="#60a5fa" stroke="#1c2536" stroke-width="2.5"/>
+        <circle cx="40" cy="40" r="21" fill="#ffffff" stroke="#1c2536" stroke-width="2.2"/>
+        <path d="M40 26 v14 l10 6" fill="none" stroke="#1c2536" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="40" cy="40" r="3.2" fill="#f87171" stroke="#1c2536" stroke-width="1.8"/>
+      </g>
+    </g>
+    <!-- R2 Icon Captions -->
+    <text x="1193" y="492" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#475569">阈值防重唤起</text>
+    <text x="1363" y="492" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#475569">定时主动巡检</text>
+    <!-- R2 Highlight Pills -->
+    <rect x="1118" y="506" width="326" height="40" rx="11" fill="#fef3c7" stroke="#fde68a" stroke-width="1.2"/>
+    <text x="1281" y="532" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#9a3412">达阈值且非冷却自动唤起 AI</text>
+    <rect x="1118" y="556" width="326" height="40" rx="11" fill="#f3e8ff" stroke="#ddd6fe" stroke-width="1.2"/>
+    <text x="1281" y="582" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#6d28d9">定时体检 · 告别告警风暴烧模型</text>
+
+    <!-- ==================== R3: 双向 MCP 工具互联 ==================== -->
+    <!-- Icon R3-a: MCP Bidirectional Protocol Plug -->
+    <g transform="translate(1150, 688) scale(1.06)">
+      <g class="w-float" style="--float-dur: 4.3s; --float-delay: -1.1s;">
+        <circle cx="40" cy="40" r="29" fill="#ccfbf1" stroke="#1c2536" stroke-width="2.5"/>
+        <line x1="31" y1="18" x2="31" y2="29" stroke="#1c2536" stroke-width="3.2" stroke-linecap="round"/>
+        <line x1="49" y1="18" x2="49" y2="29" stroke="#1c2536" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M23 29 h34 v11 a17 17 0 0 1 -34 0 Z" fill="#14b8a6" stroke="#1c2536" stroke-width="2.5" stroke-linejoin="round"/>
+        <rect x="33" y="34" width="14" height="6" rx="2.5" fill="#fef08a" stroke="#1c2536" stroke-width="1.6"/>
+        <path d="M40 57 v9" stroke="#1c2536" stroke-width="3.2" stroke-linecap="round"/>
+        <circle cx="16" cy="24" r="5" fill="#38bdf8" stroke="#1c2536" stroke-width="2"/>
+        <circle cx="64" cy="54" r="5" fill="#818cf8" stroke="#1c2536" stroke-width="2"/>
+      </g>
+    </g>
+    <!-- Matching-color mini bidirectional arrows -->
+    <path d="M 1254 724 L 1304 724" fill="none" stroke="#0d9488" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arr-mini-teal)"/>
+    <path d="M 1304 740 L 1254 740" fill="none" stroke="#6366f1" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arr-mini-indigo)"/>
+    <!-- Icon R3-b: External AI Clients & Ops Tooling -->
+    <g transform="translate(1320, 688) scale(1.06)">
+      <g class="w-float-alt" style="--float-dur: 4.6s; --float-delay: -2.5s;">
+        <rect x="10" y="16" width="54" height="44" rx="7" fill="#ffffff" stroke="#1c2536" stroke-width="2.5"/>
+        <path d="M10 27 h54 v-5 a6 6 0 0 0 -6 -6 h-42 a6 6 0 0 0 -6 6 z" fill="#818cf8" stroke="#1c2536" stroke-width="2.4"/>
+        <circle cx="19" cy="21.5" r="1.8" fill="#ffffff"/>
+        <circle cx="26" cy="21.5" r="1.8" fill="#fde047"/>
+        <rect x="18" y="34" width="38" height="17" rx="4" fill="#eef2ff" stroke="#1c2536" stroke-width="1.9"/>
+        <text x="37" y="46.2" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="800" fill="#4338ca">MCP</text>
+        <circle cx="62" cy="56" r="12" fill="#34d399" stroke="#1c2536" stroke-width="2.4"/>
+        <path d="M62 49 v14 M55 56 h14" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/>
+      </g>
+    </g>
+    <!-- R3 Icon Captions -->
+    <text x="1192" y="794" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#475569">MCP 协议枢纽</text>
+    <text x="1364" y="794" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#475569">外部 AI 与工具</text>
+    <!-- R3 Highlight Pills -->
+    <rect x="1118" y="812" width="326" height="44" rx="11" fill="url(#pill-teal)"/>
+    <text x="1281" y="840" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#ffffff">对外暴露只读 MCP 接入外部 AI</text>
+    <rect x="1118" y="872" width="326" height="44" rx="11" fill="#ccfbf1" stroke="#99f6e4" stroke-width="1.2"/>
+    <text x="1281" y="900" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#115e59">挂载外部 MCP 扩展排查边界</text>
+
+  </g>
+
+  <!-- =========================================================
+       LAYER 4: FLOATING BOX HEADERS & EDGE LABELS
+       ========================================================= -->
+  <g id="layer-labels">
+    <!-- Column 1 Headers -->
+    <text x="219" y="40" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="800" fill="#0f172a">服务发现与分布式采集</text>
+    <text x="219" y="348" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="800" fill="#0f172a">应用遥测与全链路追踪</text>
+    <text x="219" y="640" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="800" fill="#be185d">人工复核与变更审批</text>
+
+    <!-- Column 2 Focal Hub Headers -->
+    <text x="750" y="40" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="23" font-weight="800" fill="#1d4ed8">可观测底座与事件一致性中枢</text>
+    <text x="532" y="494" text-anchor="start" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="23" font-weight="800" fill="#6d28d9">运维智能体核心闭环</text>
+
+    <!-- Column 3 Headers -->
+    <text x="1281" y="40" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="800" fill="#0f172a">多源告警降噪与通知</text>
+    <text x="1102" y="374" text-anchor="start" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="800" fill="#0f172a">自动研判与定时巡检</text>
+    <text x="1281" y="662" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="800" fill="#0f766e">双向 MCP 工具互联</text>
+
+    <!-- Edge Labels (crisp white halo so text always pops) -->
+    <text x="465" y="160" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#1e3a8a" paint-order="stroke" stroke="#ffffff" stroke-width="4">采样结果</text>
+    <text x="465" y="280" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#1e3a8a" paint-order="stroke" stroke="#ffffff" stroke-width="4">遥测上报</text>
+    <text x="1035" y="166" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#1e3a8a" paint-order="stroke" stroke="#ffffff" stroke-width="4">放行规则</text>
+    <text x="1364" y="352" text-anchor="start" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#6d28d9" paint-order="stroke" stroke="#ffffff" stroke-width="4">新告警入组</text>
+    <text x="1035" y="542" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#6d28d9" paint-order="stroke" stroke="#ffffff" stroke-width="4">策略触发</text>
+    <text x="812" y="452" text-anchor="start" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17" font-weight="700" fill="#6d28d9" paint-order="stroke" stroke="#ffffff" stroke-width="4">限定范围只读取证</text>
+    <text x="1035" y="770" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="4">扩展工具</text>
+    <text x="1035" y="862" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#4338ca" paint-order="stroke" stroke="#ffffff" stroke-width="4">只读 MCP</text>
+    <text x="465" y="796" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#1e3a8a" paint-order="stroke" stroke="#ffffff" stroke-width="4">报告 / 草稿</text>
+    <text x="564" y="426" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16.5" font-weight="700" fill="#be185d" paint-order="stroke" stroke="#ffffff" stroke-width="4">回查原始证据</text>
+  </g>
+</svg>

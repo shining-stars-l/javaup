@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="31.5.3">
+  <diagram name="业务模块端口接口与集中装配关系" id="watch-port-assembly">
+    <mxGraphModel dx="2500" dy="1480" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="2380" pageHeight="1380" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- 总标题与副标题 -->
+        <mxCell id="title" value="业务模块端口接口与 watch-server 集中装配关系" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=34;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="六大业务领域编译期横向零依赖 · 各自只声明最小端口接口 · 运行期由 watch-server/config 统一桥接转发" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="40" y="75" width="1700" height="35" as="geometry" />
+        </mxCell>
+
+        <!-- 顶部：watch-server/config 顶层集中装配层 -->
+        <mxCell id="cfg_box" value="watch-server/config 顶层集中装配层（包私有 @Component record + @Configuration + 跨表 Mapper）" style="swimlane;startSize=46;rounded=1;arcSize=6;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=24;fontStyle=1;fontColor=#1D4ED8;align=left;spacingLeft=20;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="130" width="2290" height="420" as="geometry" />
+        </mxCell>
+
+        <!-- 上排装配卡（外拱层，避免与下排连线交叉） -->
+        <mxCell id="asm_alert_sample" value="&lt;b&gt;AlertSampleAssembly / AlertEventAssembly&lt;/b&gt;&lt;br&gt;实现 AlertSamples &amp; AlertTimeline → 查监控采样与写 SSE" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#1D4ED8;strokeColor=#1E40AF;strokeWidth=2;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="cfg_box">
+          <mxGeometry x="30" y="65" width="660" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="asm_label_ref" value="&lt;b&gt;LabelReferenceAssembly&lt;/b&gt;&lt;br&gt;联动告警 / 通知 / 遥测三域标签引用检查与级联改名" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=2;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#1E293B;spacing=8;" vertex="1" parent="cfg_box">
+          <mxGeometry x="1000" y="65" width="540" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="asm_more" value="&lt;b&gt;其余专项桥接装配类&lt;/b&gt;&lt;br&gt;OverviewSignal · AlertLog · AlertTelemetry · PromqlAlert" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=2;dashed=1;dashPattern=8 6;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#334155;spacing=8;" vertex="1" parent="cfg_box">
+          <mxGeometry x="1570" y="65" width="690" height="115" as="geometry" />
+        </mxCell>
+
+        <!-- 下排装配卡（内拱层，正对下方相邻模块） -->
+        <mxCell id="asm_collector_alert" value="&lt;b&gt;CollectorAlertAssembly&lt;/b&gt;&lt;br&gt;反向写采集器离线告警（零循环依赖）" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=2;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#1E293B;spacing=8;" vertex="1" parent="cfg_box">
+          <mxGeometry x="210" y="255" width="370" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="asm_notif_alert" value="&lt;b&gt;NotificationAlertAssembly&lt;/b&gt;&lt;br&gt;裁剪告警视图 + 聚合目标/规则标签" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=2;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#1E293B;spacing=8;" vertex="1" parent="cfg_box">
+          <mxGeometry x="690" y="255" width="320" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="asm_candidate" value="&lt;b&gt;CandidateObservationAssembly&lt;/b&gt;&lt;br&gt;跨三表 UNION ALL Mapper&lt;br&gt;+ ObservationAssembly 桥接" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#78350F;spacing=10;" vertex="1" parent="cfg_box">
+          <mxGeometry x="1095" y="255" width="375" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="asm_workbench" value="&lt;b&gt;WorkbenchAssembly &amp; *Evidence&lt;/b&gt;&lt;br&gt;汇聚多域巡检取证与告警研判" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7C3AED;strokeWidth=2;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#1E293B;spacing=8;" vertex="1" parent="cfg_box">
+          <mxGeometry x="1570" y="255" width="330" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="asm_actions" value="&lt;b&gt;Manager / AlertWorkbenchActions&lt;/b&gt;&lt;br&gt;注册 6 个可审批动作 Bean" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=2;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#5B21B6;spacing=8;" vertex="1" parent="cfg_box">
+          <mxGeometry x="1930" y="255" width="330" height="130" as="geometry" />
+        </mxCell>
+
+        <!-- 底部六个业务领域模块（横向并排隔开，彼此零依赖） -->
+        <!-- 模块 1: watch-manager -->
+        <mxCell id="m1" value="watch-manager" style="swimlane;startSize=44;rounded=1;arcSize=10;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=24;fontStyle=1;fontColor=#047857;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="760" width="350" height="440" as="geometry" />
+        </mxCell>
+        <mxCell id="m1_port" value="&lt;b&gt;对外声明端口&lt;/b&gt;&lt;br&gt;CollectorAlerts&lt;br&gt;LabelReferences&lt;br&gt;OverviewSignals" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=2;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#5B21B6;spacing=6;" vertex="1" parent="m1">
+          <mxGeometry x="20" y="60" width="310" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="m1_svc" value="&lt;b&gt;内部供给服务&lt;/b&gt;&lt;br&gt;MonitorTargetService&lt;br&gt;MonitorSamples&lt;br&gt;MonitorEvents / Labels" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=2;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#1E293B;spacing=6;" vertex="1" parent="m1">
+          <mxGeometry x="20" y="235" width="310" height="180" as="geometry" />
+        </mxCell>
+
+        <!-- 模块 2: watch-alerter -->
+        <mxCell id="m2" value="watch-alerter" style="swimlane;startSize=44;rounded=1;arcSize=10;fillColor=#FFF1F2;strokeColor=#E11D48;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=24;fontStyle=1;fontColor=#BE123C;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="430" y="760" width="350" height="440" as="geometry" />
+        </mxCell>
+        <mxCell id="m2_port" value="&lt;b&gt;对外声明端口&lt;/b&gt;&lt;br&gt;AlertSamples&lt;br&gt;AlertTimeline&lt;br&gt;AlertLog / PromqlSource" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=2;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#5B21B6;spacing=6;" vertex="1" parent="m2">
+          <mxGeometry x="20" y="60" width="310" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="m2_svc" value="&lt;b&gt;内部供给服务&lt;/b&gt;&lt;br&gt;AlertEvents&lt;br&gt;AlertQueries&lt;br&gt;AlertPolicies" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E11D48;strokeWidth=2;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#1E293B;spacing=6;" vertex="1" parent="m2">
+          <mxGeometry x="20" y="235" width="310" height="180" as="geometry" />
+        </mxCell>
+
+        <!-- 模块 3: watch-notification -->
+        <mxCell id="m3" value="watch-notification" style="swimlane;startSize=44;rounded=1;arcSize=10;fillColor=#FFF7ED;strokeColor=#EA580C;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=24;fontStyle=1;fontColor=#C2410C;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="820" y="760" width="350" height="440" as="geometry" />
+        </mxCell>
+        <mxCell id="m3_port" value="&lt;b&gt;对外声明端口&lt;/b&gt;&lt;br&gt;NotificationAlertContext&lt;br&gt;（仅含路由所需精简字段）" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=2;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#5B21B6;spacing=6;" vertex="1" parent="m3">
+          <mxGeometry x="20" y="60" width="310" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="m3_svc" value="&lt;b&gt;内部供给服务&lt;/b&gt;&lt;br&gt;WebhookRouting&lt;br&gt;WebhookNotifications&lt;br&gt;NotificationLabelBindings" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EA580C;strokeWidth=2;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#1E293B;spacing=6;" vertex="1" parent="m3">
+          <mxGeometry x="20" y="235" width="310" height="180" as="geometry" />
+        </mxCell>
+
+        <!-- 模块 4: watch-observability -->
+        <mxCell id="m4" value="watch-observability" style="swimlane;startSize=44;rounded=1;arcSize=10;fillColor=#ECFEFF;strokeColor=#0891B2;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=24;fontStyle=1;fontColor=#0E7490;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="760" width="350" height="440" as="geometry" />
+        </mxCell>
+        <mxCell id="m4_port" value="&lt;b&gt;对外声明端口&lt;/b&gt;&lt;br&gt;CandidateObservations&lt;br&gt;SampleMetrics&lt;br&gt;ObservationRole" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=2;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#5B21B6;spacing=6;" vertex="1" parent="m4">
+          <mxGeometry x="20" y="60" width="310" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="m4_svc" value="&lt;b&gt;内部供给服务&lt;/b&gt;&lt;br&gt;TelemetryQuery&lt;br&gt;AlertLogQueries&lt;br&gt;ServiceLabelBindings" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0891B2;strokeWidth=2;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#1E293B;spacing=6;" vertex="1" parent="m4">
+          <mxGeometry x="20" y="235" width="310" height="180" as="geometry" />
+        </mxCell>
+
+        <!-- 模块 5: watch-ai-workbench -->
+        <mxCell id="m5" value="watch-ai-workbench" style="swimlane;startSize=44;rounded=1;arcSize=10;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=24;fontStyle=1;fontColor=#6D28D9;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="760" width="350" height="440" as="geometry" />
+        </mxCell>
+        <mxCell id="m5_port" value="&lt;b&gt;对外声明端口&lt;/b&gt;&lt;br&gt;*EvidenceQueries&lt;br&gt;WorkbenchAction&amp;lt;T&amp;gt;&lt;br&gt;WorkbenchRole" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#7C3AED;strokeWidth=2;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#5B21B6;spacing=6;" vertex="1" parent="m5">
+          <mxGeometry x="20" y="60" width="310" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="m5_svc" value="&lt;b&gt;消费与编排核心&lt;/b&gt;&lt;br&gt;InspectionRuns&lt;br&gt;AlertAiInvestigation&lt;br&gt;WorkbenchDrafts" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7C3AED;strokeWidth=2;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#1E293B;spacing=6;" vertex="1" parent="m5">
+          <mxGeometry x="20" y="235" width="310" height="180" as="geometry" />
+        </mxCell>
+
+        <!-- 模块 6: watch-ai-models -->
+        <mxCell id="m6" value="watch-ai-models" style="swimlane;startSize=44;rounded=1;arcSize=10;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=24;fontStyle=1;fontColor=#334155;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="1990" y="760" width="340" height="440" as="geometry" />
+        </mxCell>
+        <mxCell id="m6_note" value="&lt;b&gt;同属 AI 域直供&lt;/b&gt;&lt;br&gt;提供 AgentModels 与&lt;br&gt;ModelProviderCatalog&lt;br&gt;（直接被左侧 AI 工作台&lt;br&gt;依赖，无需额外装配桥）" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#94A3B8;strokeWidth=2;dashed=1;dashPattern=8 6;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#475569;spacing=8;" vertex="1" parent="m6">
+          <mxGeometry x="20" y="100" width="300" height="260" as="geometry" />
+        </mxCell>
+
+        <!-- 横向零依赖分隔提示（放在模块间隙底部） -->
+        <mxCell id="sep1" value="✕" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=24;fontStyle=1;fontColor=#94A3B8;" vertex="1" parent="1">
+          <mxGeometry x="392" y="960" width="36" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="sep2" value="✕" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=24;fontStyle=1;fontColor=#94A3B8;" vertex="1" parent="1">
+          <mxGeometry x="782" y="960" width="36" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="sep3" value="✕" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=24;fontStyle=1;fontColor=#94A3B8;" vertex="1" parent="1">
+          <mxGeometry x="1172" y="960" width="36" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="sep4" value="✕" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=24;fontStyle=1;fontColor=#94A3B8;" vertex="1" parent="1">
+          <mxGeometry x="1562" y="960" width="36" height="36" as="geometry" />
+        </mxCell>
+
+        <!-- 9 条完全错开、零交叉的垂直桥接连线（X 坐标严格递增：130 < 310 < 510 < 630 < 750 < 910 < 1090 < 1345 < 1510 < 1775 < 1910） -->
+        <!-- 1. AlertSampleAssembly 转发到 watch-manager (x=130) -->
+        <mxCell id="e_as_m1" value="查采样 / 写 SSE" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1D4ED8;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#1D4ED8;labelBackgroundColor=#FFFFFF;exitX=0.09;exitY=1;exitDx=0;exitDy=0;entryX=0.257;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="asm_alert_sample" target="m1">
+          <mxGeometry x="0.28" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <!-- 2. watch-manager 发起 CollectorAlerts -> CollectorAlertAssembly (x=310) -->
+        <mxCell id="e_m1_ca" value="触发离线告警" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#6D28D9;labelBackgroundColor=#FFFFFF;exitX=0.77;exitY=0;exitDx=0;exitDy=0;entryX=0.16;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="m1" target="asm_collector_alert">
+          <mxGeometry x="-0.05" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <!-- 3. CollectorAlertAssembly 转发到 watch-alerter (x=510) -->
+        <mxCell id="e_ca_m2" value="写告警单" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#1D4ED8;labelBackgroundColor=#FFFFFF;exitX=0.70;exitY=1;exitDx=0;exitDy=0;entryX=0.228;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="asm_collector_alert" target="m2">
+          <mxGeometry x="0.05" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <!-- 4. watch-alerter 发起 AlertSamples -> AlertSampleAssembly (x=660) -->
+        <mxCell id="e_m2_as" value="调用采样端口" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#6D28D9;labelBackgroundColor=#FFFFFF;exitX=0.657;exitY=0;exitDx=0;exitDy=0;entryX=0.894;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="m2" target="asm_alert_sample">
+          <mxGeometry x="-0.28" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <!-- 5. NotificationAlertAssembly 转发到 watch-alerter (x=760) -->
+        <mxCell id="e_na_m2" value="查告警与抑制" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#1D4ED8;labelBackgroundColor=#FFFFFF;exitX=0.094;exitY=1;exitDx=0;exitDy=0;entryX=0.943;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="asm_notif_alert" target="m2">
+          <mxGeometry x="0.2" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <!-- 6. watch-notification 发起 NotificationAlertContext -> NotificationAlertAssembly (x=930) -->
+        <mxCell id="e_m3_na" value="查告警上下文" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#6D28D9;labelBackgroundColor=#FFFFFF;exitX=0.314;exitY=0;exitDx=0;exitDy=0;entryX=0.625;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="m3" target="asm_notif_alert">
+          <mxGeometry x="-0.15" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <!-- 7. LabelReferenceAssembly 联动 watch-notification (x=1100，走走廊无交叉) -->
+        <mxCell id="e_lr_m3" value="联动标签" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#1D4ED8;labelBackgroundColor=#FFFFFF;exitX=0.111;exitY=1;exitDx=0;exitDy=0;entryX=0.80;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="asm_label_ref" target="m3">
+          <mxGeometry x="0.32" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <!-- 8. watch-observability <-> CandidateObservationAssembly (x=1345) -->
+        <mxCell id="e_m4_cand" value="跨三表聚合" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=2.5;startArrow=classic;startFill=1;endArrow=classic;endFill=1;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#B45309;labelBackgroundColor=#FFFFFF;exitX=0.386;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="m4" target="asm_candidate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- 9. LabelReferenceAssembly 联动 watch-observability (x=1520) -->
+        <mxCell id="e_lr_m4" value="联动标签" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#1D4ED8;labelBackgroundColor=#FFFFFF;exitX=0.889;exitY=1;exitDx=0;exitDy=0;entryX=0.886;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="asm_label_ref" target="m4">
+          <mxGeometry x="0.32" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <!-- 10. WorkbenchAssembly <-> watch-ai-workbench (x=1750) -->
+        <mxCell id="e_wb_m5" value="提供巡检取证" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=2.5;startArrow=classic;startFill=1;endArrow=classic;endFill=1;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#6D28D9;labelBackgroundColor=#FFFFFF;exitX=0.424;exitY=1;exitDx=0;exitDy=0;entryX=0.428;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="asm_workbench" target="m5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- 11. Manager/AlertWorkbenchActions -> watch-ai-workbench (独立右侧接入点 x=1910) -->
+        <mxCell id="e_act_m5" value="集合注入 6 个动作" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=2.5;dashed=1;dashPattern=8 5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#6D28D9;labelBackgroundColor=#FFFFFF;exitX=0.4;exitY=1;exitDx=0;exitDy=0;entryX=0.886;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="asm_actions" target="m5">
+          <mxGeometry x="0.02" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2102" y="640" />
+              <mxPoint x="1910" y="640" />
+            </Array>
+            <mxPoint x="10" y="-22" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <!-- 12. watch-ai-workbench -> watch-ai-models（仅同属 AI 域直接调用） -->
+        <mxCell id="e_m5_m6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=2.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="m5" target="m6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 底部图例 -->
+        <mxCell id="leg_box" value="" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.5;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1245" width="2290" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="l1s" value="" style="rounded=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="70" y="1263" width="32" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="l1t" value="watch-server/config 装配适配器" style="text;html=1;align=left;verticalAlign=middle;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="115" y="1257" width="330" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="l2s" value="" style="rounded=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="465" y="1263" width="32" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="l2t" value="业务域最小端口接口" style="text;html=1;align=left;verticalAlign=middle;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="510" y="1257" width="210" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="l3s" value="" style="rounded=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="740" y="1263" width="32" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="l3t" value="顶层跨模块联合 SQL" style="text;html=1;align=left;verticalAlign=middle;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="785" y="1257" width="220" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="l4t" value="✕ = 编译期横向零依赖    紫色箭头 = 业务模块调用本域端口    蓝色箭头 = 装配层转发至目标 Service" style="text;html=1;align=right;verticalAlign=middle;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="1257" width="1220" height="36" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

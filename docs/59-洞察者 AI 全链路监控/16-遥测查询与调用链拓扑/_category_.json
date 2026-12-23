@@ -1,0 +1,9 @@
+{
+  "label": "遥测查询与调用链拓扑",
+  "position": 16,
+  "collapsed": false,
+  "link": {
+    "type": "generated-index",
+    "slug": "/insight-monitor/telemetry-query"
+  }
+}

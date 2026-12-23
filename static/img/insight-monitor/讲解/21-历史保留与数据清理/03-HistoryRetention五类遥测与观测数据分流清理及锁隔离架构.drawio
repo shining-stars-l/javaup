@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="31.5.3">
+  <diagram name="HistoryRetention五类遥测与观测数据分流清理及锁隔离架构" id="ch21-03-history-retention">
+    <mxGraphModel dx="2480" dy="2040" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="2420" pageHeight="2000" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- 标题 -->
+        <mxCell id="title" value="HistoryRetention 五类遥测与观测数据分流清理及锁隔离架构" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=36;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="2360" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="顶层：跨模块角色注入与启动参数守卫 · 左支：遥测日志与 Span 强一致事务锁协同 AI 证据 410 过期协议 · 右支：三类无 AI 引用观测与审计表的独立快删路径" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="30" y="76" width="2360" height="36" as="geometry" />
+        </mxCell>
+
+        <!-- 一、跨模块角色装配与启动参数校验（顶层横贯带） -->
+        <mxCell id="band_top" value="一、跨模块角色装配、启动期参数守卫与双门禁调度（ObservationAssembly → HistoryRetention）" style="swimlane;startSize=54;rounded=1;arcSize=3;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=24;fontStyle=1;fontColor=#4C1D95;align=left;spacingLeft=18;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="30" y="130" width="2360" height="330" as="geometry" />
+        </mxCell>
+
+        <mxCell id="tp_asm" value="&lt;b&gt;watch-server: ObservationAssembly&lt;/b&gt;&lt;br&gt;• @Bean observationRole(DispatchSettings)&lt;br&gt;• return dispatch::manager&lt;br&gt;• 零循环依赖把角色能力注入可观测域" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#7C3AED;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#4C1D95;align=left;spacingLeft=14;spacingRight=12;spacing=8;" vertex="1" parent="band_top">
+          <mxGeometry x="25" y="80" width="520" height="215" as="geometry" />
+        </mxCell>
+
+        <mxCell id="tp_role" value="&lt;b&gt;ObservationRole 函数式端口&lt;/b&gt;&lt;br&gt;• 位于 watch-observability 模块&lt;br&gt;• 不引入 watch-dispatch 依赖&lt;br&gt;• boolean manager() 判定管理节点" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7C3AED;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#4C1D95;align=left;spacingLeft=14;spacingRight=12;spacing=8;" vertex="1" parent="band_top">
+          <mxGeometry x="705" y="80" width="490" height="215" as="geometry" />
+        </mxCell>
+
+        <mxCell id="tp_guard" value="&lt;b&gt;HistoryRetention 构造器守卫 &amp;amp; 定时门禁&lt;/b&gt;&lt;br&gt;• 启动期强校验：samples / logs / spans ≥ 1ms；batch-size ∈ [1, 5000]（非法拒启）&lt;br&gt;• 每轮 @Scheduled(fixedDelay = 10s) 先判 role.manager() &amp;amp;&amp;amp; installation.ready()&lt;br&gt;• 纳秒换算工具：eventCutoff(age) = Math.max(0, now - age) * 1_000_000（防负值溢出）" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#78350F;align=left;spacingLeft=16;spacingRight=14;spacing=8;" vertex="1" parent="band_top">
+          <mxGeometry x="1355" y="80" width="980" height="215" as="geometry" />
+        </mxCell>
+
+        <mxCell id="etp_12" value="方法引用注入" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=3;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#6D28D9;labelBackgroundColor=#F5F3FF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="band_top" source="tp_asm" target="tp_role">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-22" as="offset" /></mxGeometry>
+        </mxCell>
+        <mxCell id="etp_23" value="注入角色门禁" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=3;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#B45309;labelBackgroundColor=#F5F3FF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="band_top" source="tp_role" target="tp_guard">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-22" as="offset" /></mxGeometry>
+        </mxCell>
+
+        <!-- 二、左支：AI 证据强一致事务清理路径（日志 & Span） -->
+        <mxCell id="band_left" value="二、左支：AI 证据强一致清理路径（RetentionBatch @Transactional — 日志与调用链 Span）" style="swimlane;startSize=54;rounded=1;arcSize=3;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=24;fontStyle=1;fontColor=#1E3A8A;align=left;spacingLeft=18;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="30" y="560" width="1240" height="1410" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lf_sch_log" value="&lt;b&gt;@Scheduled pruneLogs()&lt;/b&gt;&lt;br&gt;• eventCutoff(logAge)（纳秒，默认 30d）&lt;br&gt;• 独立 try/catch，失败记 WARN 下轮重试" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#1E3A8A;align=left;spacingLeft=14;spacingRight=12;spacing=8;" vertex="1" parent="band_left">
+          <mxGeometry x="30" y="80" width="560" height="165" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lf_sch_span" value="&lt;b&gt;@Scheduled pruneSpans()&lt;/b&gt;&lt;br&gt;• eventCutoff(spanAge)（纳秒，默认 30d）&lt;br&gt;• 独立 try/catch，不因日志锁等待而阻断" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#1E3A8A;align=left;spacingLeft=14;spacingRight=12;spacing=8;" vertex="1" parent="band_left">
+          <mxGeometry x="650" y="80" width="560" height="165" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lf_lock" value="&lt;b&gt;① 统一入口加锁：evidence.lockForCleanup()&lt;/b&gt;&lt;br&gt;• 抢占 watch_retention_lock(id=1) FOR UPDATE 排他锁&lt;br&gt;• 与第 19 章 AI 调查抓证（FOR SHARE）及第 16 章 LogDeletions 手工删日志共用同一锁协议" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#7C3AED;strokeWidth=3;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#4C1D95;align=left;spacingLeft=16;spacingRight=14;spacing=8;" vertex="1" parent="band_left">
+          <mxGeometry x="30" y="310" width="1180" height="160" as="geometry" />
+        </mxCell>
+
+        <!-- 左支-日志子通道 -->
+        <mxCell id="lf_log_q" value="&lt;b&gt;②A 锁过期日志主键（expiredLogs）&lt;/b&gt;&lt;br&gt;• WHERE time_unix_nano &amp;lt; cutoff&lt;br&gt;• 走 V15 idx_telemetry_log_expiration&lt;br&gt;  (time_unix_nano, id) LIMIT 500 FOR UPDATE&lt;br&gt;• 行锁隔离并发手工删日志" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#1E3A8A;align=left;spacingLeft=14;spacingRight=12;spacing=8;" vertex="1" parent="band_left">
+          <mxGeometry x="30" y="545" width="560" height="235" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lf_log_d" value="&lt;b&gt;③A 标证据过期 → 精准删日志&lt;/b&gt;&lt;br&gt;• evidence.expireLogs(ids) → ref = 'log-{id}'&lt;br&gt;• DELETE FROM watch_telemetry_log&lt;br&gt;  WHERE id IN (...)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFE4E6;strokeColor=#DC2626;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#991B1B;align=left;spacingLeft=14;spacingRight=12;spacing=8;" vertex="1" parent="band_left">
+          <mxGeometry x="30" y="855" width="560" height="205" as="geometry" />
+        </mxCell>
+
+        <!-- 左支-Span子通道 -->
+        <mxCell id="lf_sp_q" value="&lt;b&gt;②B 覆盖索引无回表锁 Span（expiredSpans）&lt;/b&gt;&lt;br&gt;• WHERE start_unix_nano &amp;lt; cutoff&lt;br&gt;• 走 V29 6 列覆盖索引无回表扫出 5 列主键：&lt;br&gt;  (service, env, ns, trace_id, span_id)&lt;br&gt;• LIMIT 500 FOR UPDATE" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#1E3A8A;align=left;spacingLeft=14;spacingRight=12;spacing=8;" vertex="1" parent="band_left">
+          <mxGeometry x="650" y="545" width="560" height="235" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lf_sp_d" value="&lt;b&gt;③B 标证据过期 → 5 列元组删 Span&lt;/b&gt;&lt;br&gt;• evidence.expireSpans(List&amp;lt;Span&amp;gt;)&lt;br&gt;• DELETE FROM watch_telemetry_span&lt;br&gt;  WHERE (service,env,ns,trace_id,span_id) IN (...)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFE4E6;strokeColor=#DC2626;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#991B1B;align=left;spacingLeft=14;spacingRight=12;spacing=8;" vertex="1" parent="band_left">
+          <mxGeometry x="650" y="855" width="560" height="205" as="geometry" />
+        </mxCell>
+
+        <!-- 左支底部汇聚：AI 证据留痕与 HTTP 410 -->
+        <mxCell id="lf_410" value="&lt;b&gt;④ 跨模块落点：AlertAiEvidenceRetention → watch_alert_ai_source (expired = TRUE)&lt;/b&gt;&lt;br&gt;• 标过期与物理删行在同一 @Transactional 事务内原子提交，集合 100% 一致&lt;br&gt;• 前端 AI 调查报告点击已清理日志或 Span 引用时，后端精准返回 HTTP 410 Gone（已按保留策略过期）" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;strokeWidth=3;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#064E3B;align=left;spacingLeft=16;spacingRight=14;spacing=8;" vertex="1" parent="band_left">
+          <mxGeometry x="30" y="1145" width="1180" height="230" as="geometry" />
+        </mxCell>
+
+        <!-- 左支内部连线（全部不同锚点，零交叉） -->
+        <mxCell id="elf_l_lk" value="batch.logs()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1D4ED8;strokeWidth=3;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#1D4ED8;labelBackgroundColor=#EFF6FF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.237;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="band_left" source="lf_sch_log" target="lf_lock">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="elf_s_lk" value="batch.spans()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1D4ED8;strokeWidth=3;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#1D4ED8;labelBackgroundColor=#EFF6FF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.763;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="band_left" source="lf_sch_span" target="lf_lock">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="elf_lk_lq" value="日志事务" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=3;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#6D28D9;labelBackgroundColor=#EFF6FF;exitX=0.237;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="band_left" source="lf_lock" target="lf_log_q">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="elf_lk_sq" value="Span 事务" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=3;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#6D28D9;labelBackgroundColor=#EFF6FF;exitX=0.763;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="band_left" source="lf_lock" target="lf_sp_q">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="elf_lq_ld" value="非空 ids" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;strokeWidth=3;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#B91C1C;labelBackgroundColor=#EFF6FF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="band_left" source="lf_log_q" target="lf_log_d">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="elf_sq_sd" value="非空 spans" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;strokeWidth=3;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#B91C1C;labelBackgroundColor=#EFF6FF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="band_left" source="lf_sp_q" target="lf_sp_d">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="elf_ld_410" value="log-{id} 标过期" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=3;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#047857;labelBackgroundColor=#EFF6FF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.237;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="band_left" source="lf_log_d" target="lf_410">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="elf_sd_410" value="Span 五元组标过期" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=3;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#047857;labelBackgroundColor=#EFF6FF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.763;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="band_left" source="lf_sp_d" target="lf_410">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 三、右支：无锁快速批删路径（Pushgateway / OTLP 指标 / OTLP 审计） -->
+        <mxCell id="band_right" value="三、右支：无锁快速批删路径（pruneAdditionalObservations — 无 AI 证据引用）" style="swimlane;startSize=54;rounded=1;arcSize=3;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=24;fontStyle=1;fontColor=#065F46;align=left;spacingLeft=18;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="560" width="1040" height="1410" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rt_sch" value="&lt;b&gt;@Scheduled pruneAdditionalObservations()（interval = 10s）&lt;/b&gt;&lt;br&gt;• 不抢 watch_retention_lock，不因 AI 调查抓证排队阻塞&lt;br&gt;• 内部拆为 3 段独立 try/catch(DataAccessException)，单表失败互不牵连" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#064E3B;align=left;spacingLeft=16;spacingRight=14;spacing=8;" vertex="1" parent="band_right">
+          <mxGeometry x="30" y="80" width="980" height="165" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rt_push" value="&lt;b&gt;① Pushgateway 历史指标（watch_push_metric）&lt;/b&gt;&lt;br&gt;• 入口：HistoryRetentionMapper.prunePushMetrics(now - sampleAge, limit)&lt;br&gt;• 时间列：sampled_at（毫秒） · 复用 watch.retention.samples（默认 30d）&lt;br&gt;• 索引：V49 idx_push_metric_retention (sampled_at, id)&lt;br&gt;• 仅删明细行，保留父表 watch_push_target 目录元信息" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0D9488;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#115E59;align=left;spacingLeft=16;spacingRight=14;spacing=8;" vertex="1" parent="band_right">
+          <mxGeometry x="120" y="325" width="890" height="235" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rt_otlp" value="&lt;b&gt;② OTLP 推送指标（watch_otlp_metric）&lt;/b&gt;&lt;br&gt;• 委派：OtlpMetricStorage.prune(eventCutoff(sampleAge), limit)&lt;br&gt;  → OtlpMetricMapper.deleteBefore（存储边界收口在 metrics 包内）&lt;br&gt;• 时间列：time_unix_nano（纳秒） · 复用 watch.retention.samples（默认 30d）&lt;br&gt;• 索引：V50 idx_otlp_metric_retention (time_unix_nano, id)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#1E3A8A;align=left;spacingLeft=16;spacingRight=14;spacing=8;" vertex="1" parent="band_right">
+          <mxGeometry x="120" y="615" width="890" height="245" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rt_aud" value="&lt;b&gt;③ OTLP 接收审计流水（watch_otlp_audit）&lt;/b&gt;&lt;br&gt;• 入口：HistoryRetentionMapper.pruneOtlpAudit(now - 30d, limit)&lt;br&gt;• 时间列：observed_at（毫秒） · 代码固定保留 30 天安全审计底账&lt;br&gt;• 索引：V51 idx_otlp_audit_expiration (observed_at, id)&lt;br&gt;• 不随指标保留周期缩短而提前清空安全记录" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#78350F;align=left;spacingLeft=16;spacingRight=14;spacing=8;" vertex="1" parent="band_right">
+          <mxGeometry x="120" y="915" width="890" height="235" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rt_sum" value="&lt;b&gt;无锁快删统一特征&lt;/b&gt;：全部执行单句 DELETE ... WHERE 时间列 &amp;lt; cutoff ORDER BY 时间列, id LIMIT 500，顺序切批无回表排序、无长锁争抢。" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#78350F;align=left;spacingLeft=16;spacingRight=14;spacing=8;" vertex="1" parent="band_right">
+          <mxGeometry x="30" y="1225" width="980" height="150" as="geometry" />
+        </mxCell>
+
+        <!-- 右支左侧三条独立平行树干分流线（出口点完全分离，间距充足，零交叉） -->
+        <mxCell id="ert_1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0D9488;strokeWidth=3;exitX=0.062;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="band_right" source="rt_sch" target="rt_push">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="91" y="442" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ert_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1D4ED8;strokeWidth=3;exitX=0.038;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="band_right" source="rt_sch" target="rt_otlp">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="67" y="737" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ert_3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=3;exitX=0.014;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="band_right" source="rt_sch" target="rt_aud">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="44" y="1032" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 顶层到左右两大分支的笔直主分流连线（精算对准各分支水平中心，零折弯、零交叉） -->
+        <mxCell id="x_top_left" value="需协同 AI 证据过期（带锁强一致）" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1D4ED8;strokeWidth=3.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#1D4ED8;labelBackgroundColor=#FFFFFF;exitX=0.2627;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="band_top" target="band_left">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x_top_right" value="无 AI 证据引用（独立快删不排队）" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=3.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#047857;labelBackgroundColor=#FFFFFF;exitX=0.7797;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="band_top" target="band_right">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

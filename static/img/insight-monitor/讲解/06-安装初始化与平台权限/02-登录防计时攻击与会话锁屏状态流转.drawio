@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="31.5.3">
+  <diagram name="登录防计时攻击与会话锁屏状态流转" id="watch-login-session-state">
+    <mxGraphModel dx="2600" dy="1460" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="2510" pageHeight="1380" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- 总标题与副标题 -->
+        <mxCell id="title" value="登录防计时攻击、会话锁屏与续期状态流转" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=34;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1400" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="左：AdminAuthService.accepts() 恒定耗时密码校验  ·  右：Sa-Token 单令牌 TokenSession 状态机（is-share=false）" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="40" y="75" width="1650" height="35" as="geometry" />
+        </mxCell>
+
+        <!-- 左侧：防计时攻击登录校验管线 -->
+        <mxCell id="left_panel" value="阶段一 · 登录核验管线（POST /api/auth/login）" style="swimlane;startSize=48;rounded=1;arcSize=5;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=24;fontStyle=1;fontColor=#1D4ED8;align=left;spacingLeft=20;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="130" width="1020" height="1110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lg_in" value="&lt;b&gt;① 校验 UTF-8 密码长度 fitsBcrypt()&lt;/b&gt;&lt;br&gt;UTF-8 字节数 ≤ 72（防中文多字节截断）&lt;br&gt;超限直接拒判 401" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=2;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#1E293B;spacing=8;" vertex="1" parent="left_panel">
+          <mxGeometry x="150" y="62" width="720" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="lg_find" value="&lt;b&gt;② 查库 AdminAccountMapper.find(username)&lt;/b&gt;&lt;br&gt;主键采用 utf8mb4_0900_as_cs 严格区分大小写" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=2;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#1E293B;spacing=8;" vertex="1" parent="left_panel">
+          <mxGeometry x="150" y="262" width="720" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="lg_dummy" value="&lt;b&gt;账号不存在（null）&lt;/b&gt;&lt;br&gt;改用预设 dummyHash&lt;br&gt;照常跑一遍 BCrypt 拉平耗时" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#92400E;spacing=8;" vertex="1" parent="left_panel">
+          <mxGeometry x="40" y="450" width="440" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="lg_real" value="&lt;b&gt;账号存在（非 null）&lt;/b&gt;&lt;br&gt;取出库中 60 字节&lt;br&gt;BCrypt passwordHash" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#065F46;spacing=8;" vertex="1" parent="left_panel">
+          <mxGeometry x="540" y="450" width="440" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="lg_match" value="&lt;b&gt;③ BCryptPasswordEncoder.matches()&lt;/b&gt;&lt;br&gt;恒定耗时比对，防范用户名枚举计时攻击&lt;br&gt;最终返回：matches &amp;amp;&amp;amp; account != null" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#1D4ED8;strokeColor=#1E40AF;strokeWidth=2;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="left_panel">
+          <mxGeometry x="150" y="670" width="720" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="lg_fail" value="&lt;b&gt;返回 HTTP 401&lt;/b&gt;&lt;br&gt;统一提示「账号或密码不正确」&lt;br&gt;绝不暴露用户名是否存在" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#E11D48;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#9F1239;spacing=8;" vertex="1" parent="left_panel">
+          <mxGeometry x="40" y="905" width="430" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="lg_ok" value="&lt;b&gt;④ StpUtil.login(username)&lt;/b&gt;&lt;br&gt;签发 8 小时独立 Bearer Token&lt;br&gt;禁 Cookie / 禁 Body（防 CSRF）" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#059669;strokeColor=#047857;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="left_panel">
+          <mxGeometry x="520" y="905" width="460" height="145" as="geometry" />
+        </mxCell>
+
+        <!-- 左侧连线（全部挂载在 parent="1"，绝对坐标清晰错开） -->
+        <mxCell id="e_l12" value="字节数合法" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#1D4ED8;labelBackgroundColor=#EFF6FF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="lg_in" target="lg_find">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_lf_dum" value="未命中" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#B45309;labelBackgroundColor=#EFF6FF;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="lg_find" target="lg_dummy">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="370" y="535" />
+              <mxPoint x="300" y="535" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_lf_real" value="命中记录" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#047857;labelBackgroundColor=#EFF6FF;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="lg_find" target="lg_real">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="730" y="535" />
+              <mxPoint x="800" y="535" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_dum_m" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=2.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="lg_dummy" target="lg_match">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="300" y="758" />
+              <mxPoint x="370" y="758" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_real_m" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=2.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="lg_real" target="lg_match">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="758" />
+              <mxPoint x="730" y="758" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_m_fail" value="false" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#E11D48;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#BE123C;labelBackgroundColor=#EFF6FF;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="lg_match" target="lg_fail">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="370" y="982" />
+              <mxPoint x="295" y="982" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_m_ok" value="true" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#047857;labelBackgroundColor=#EFF6FF;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="lg_match" target="lg_ok">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="730" y="982" />
+              <mxPoint x="790" y="982" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 右侧：单令牌 TokenSession 生命周期状态机 -->
+        <mxCell id="right_panel" value="阶段二 · 单令牌 TokenSession 生命周期与锁屏状态机" style="swimlane;startSize=48;rounded=1;arcSize=5;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=24;fontStyle=1;fontColor=#6D28D9;align=left;spacingLeft=20;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="130" width="1270" height="1110" as="geometry" />
+        </mxCell>
+
+        <!-- 状态：活跃会话态 -->
+        <mxCell id="ss_active" value="&lt;b&gt;活跃会话态（ACTIVE · 默认 8 小时）&lt;/b&gt;&lt;br&gt;TokenSession：watch.locked 未设置&lt;br&gt;· 正常访问角色允许的全部业务接口&lt;br&gt;· GET /api/auth/session 查角色与 expiresAt" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#065F46;spacing=10;align=left;spacingLeft=18;" vertex="1" parent="right_panel">
+          <mxGeometry x="60" y="95" width="600" height="190" as="geometry" />
+        </mxCell>
+
+        <!-- 动作：主动续期 -->
+        <mxCell id="ss_renew" value="&lt;b&gt;POST /session/renew&lt;/b&gt;&lt;br&gt;renewTimeout(28800s)&lt;br&gt;剩余有效期重置回 8 小时&lt;br&gt;并返回最新 Session 快照" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#1E3A8A;spacing=10;" vertex="1" parent="right_panel">
+          <mxGeometry x="850" y="95" width="380" height="190" as="geometry" />
+        </mxCell>
+
+        <!-- 状态：锁屏态 -->
+        <mxCell id="ss_locked" value="&lt;b&gt;锁屏态（LOCKED · 仅锁当前单张 Token）&lt;/b&gt;&lt;br&gt;TokenSession：watch.locked = true&lt;br&gt;· 其余设备登录会话完全不受影响&lt;br&gt;· 业务接口一律返回 HTTP 423 Locked&lt;br&gt;· 仅放行 /session · /unlock · /logout 三条逃生路由" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#92400E;spacing=10;align=left;spacingLeft=18;" vertex="1" parent="right_panel">
+          <mxGeometry x="60" y="470" width="600" height="230" as="geometry" />
+        </mxCell>
+
+        <!-- 状态：失效态 -->
+        <mxCell id="ss_dead" value="&lt;b&gt;失效态（EXPIRED / REVOKED）&lt;/b&gt;&lt;br&gt;· POST /api/auth/logout：仅作废当前令牌&lt;br&gt;· 管理员 DELETE /accounts/{u}/sessions → StpUtil.kickout() 全端强踢&lt;br&gt;· 超过 8 小时未续期自然过期&lt;br&gt;· 后续请求触发 NotLoginException → AuthErrors 转 401 ProblemDetail" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#DC2626;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#991B1B;spacing=10;align=left;spacingLeft=18;" vertex="1" parent="right_panel">
+          <mxGeometry x="60" y="840" width="1170" height="215" as="geometry" />
+        </mxCell>
+
+        <!-- 跨面板主桥接：登录成功 -> 进入右侧活跃态（走宽敞中缝走廊，绝不擦边） -->
+        <mxCell id="e_login_active" value="签发&lt;br&gt;成功" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=3;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#047857;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="lg_ok" target="ss_active">
+          <mxGeometry x="-0.4" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1130" y="1108" />
+              <mxPoint x="1130" y="320" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 右侧连线：ACTIVE <-> RENEW（上下双独立水平线，不重叠） -->
+        <mxCell id="e_act_ren" value="续期" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#1D4ED8;labelBackgroundColor=#F5F3FF;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="ss_active" target="ss_renew">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ren_act" value="刷新到期时间" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#047857;labelBackgroundColor=#F5F3FF;exitX=0;exitY=0.72;exitDx=0;exitDy=0;entryX=1;entryY=0.72;entryDx=0;entryDy=0;" edge="1" parent="1" source="ss_renew" target="ss_active">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 右侧连线：ACTIVE <-> LOCKED（左右双独立垂直线，不重叠） -->
+        <mxCell id="e_act_lock" value="POST /session/lock&lt;br&gt;写入 watch.locked=true" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#B45309;labelBackgroundColor=#F5F3FF;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="ss_active" target="ss_locked">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_lock_act" value="POST /session/unlock&lt;br&gt;重验原密码通过后解锁" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#047857;labelBackgroundColor=#F5F3FF;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="ss_locked" target="ss_active">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 右侧连线：ACTIVE -> 失效态（走右侧开阔走廊，不经过 LOCKED） 与 LOCKED -> 失效态（直降左侧） -->
+        <mxCell id="e_lock_dead" value="POST /logout 或强踢 / 超时" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#DC2626;labelBackgroundColor=#F5F3FF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.256;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="ss_locked" target="ss_dead">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_act_dead" value="退出 / 管理员 kickout / 超时过期" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#DC2626;labelBackgroundColor=#F5F3FF;exitX=0.92;exitY=1;exitDx=0;exitDy=0;entryX=0.69;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="ss_active" target="ss_dead">
+          <mxGeometry x="0.1" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1812" y="455" />
+              <mxPoint x="2067" y="455" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 底部图例容器 -->
+        <mxCell id="leg_box" value="" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.5;pointerEvents=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1275" width="2430" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="l1s" value="" style="rounded=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;" vertex="1" parent="leg_box">
+          <mxGeometry x="30" y="18" width="32" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="l1t" value="登录校验与续期" style="text;html=1;align=left;verticalAlign=middle;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#334155;" vertex="1" parent="leg_box">
+          <mxGeometry x="75" y="12" width="170" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="l2s" value="" style="rounded=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;" vertex="1" parent="leg_box">
+          <mxGeometry x="270" y="18" width="32" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="l2t" value="活跃可用状态" style="text;html=1;align=left;verticalAlign=middle;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#334155;" vertex="1" parent="leg_box">
+          <mxGeometry x="315" y="12" width="150" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="l3s" value="" style="rounded=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2;" vertex="1" parent="leg_box">
+          <mxGeometry x="490" y="18" width="32" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="l3t" value="防计时占位 / 锁屏保护" style="text;html=1;align=left;verticalAlign=middle;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#334155;" vertex="1" parent="leg_box">
+          <mxGeometry x="535" y="12" width="230" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="l4s" value="" style="rounded=1;fillColor=#FFF1F2;strokeColor=#DC2626;strokeWidth=2;" vertex="1" parent="leg_box">
+          <mxGeometry x="790" y="18" width="32" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="l4t" value="认证拒绝 401 / 会话失效" style="text;html=1;align=left;verticalAlign=middle;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#334155;" vertex="1" parent="leg_box">
+          <mxGeometry x="835" y="12" width="250" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="l5t" value="安全要点：锁屏标记保存在单张令牌 TokenSession，多端互不干扰；未登录与失败均走恒定耗时与统一文案" style="text;html=1;align=right;verticalAlign=middle;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#475569;" vertex="1" parent="leg_box">
+          <mxGeometry x="1240" y="12" width="1160" height="36" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,9 @@
+{
+  "label": "独立采集器与租约接管",
+  "position": 10,
+  "collapsed": false,
+  "link": {
+    "type": "generated-index",
+    "slug": "/insight-monitor/remote-collector"
+  }
+}

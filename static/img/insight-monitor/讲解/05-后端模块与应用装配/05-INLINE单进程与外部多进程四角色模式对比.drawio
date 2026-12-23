@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="31.5.3">
+  <diagram name="INLINE单进程与外部多进程四角色模式对比" id="watch-dispatch-compare">
+    <mxGraphModel dx="2450" dy="1520" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="2360" pageHeight="1420" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- 总标题与副标题 -->
+        <mxCell id="title" value="INLINE 单进程模式 vs 外部多进程四角色模式对比" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=34;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="同一份 watch-server.jar · 靠 WATCH_EVENT_TRANSPORT 与 WATCH_EVENT_ROLE 自由切换部署形态" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="40" y="75" width="1600" height="35" as="geometry" />
+        </mxCell>
+
+        <!-- 左侧大阵营：INLINE 单进程模式 -->
+        <mxCell id="left_panel" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2.5;pointerEvents=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="130" width="960" height="1060" as="geometry" />
+        </mxCell>
+        <mxCell id="left_pill" value="INLINE 单进程模式（默认开箱即用）" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#1D4ED8;strokeColor=#1E40AF;strokeWidth=2;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=24;fontStyle=1;fontColor=#FFFFFF;" vertex="1" parent="left_panel">
+          <mxGeometry x="180" y="22" width="600" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="left_sub" value="WATCH_EVENT_TRANSPORT=INLINE  ·  WATCH_EVENT_ROLE=MANAGER" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#1E40AF;" vertex="1" parent="left_panel">
+          <mxGeometry x="40" y="88" width="880" height="36" as="geometry" />
+        </mxCell>
+
+        <!-- 单进程内框 -->
+        <mxCell id="inline_proc" value="单个 watch-server 进程（manager / rules / notifications 全开）" style="swimlane;startSize=44;rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#60A5FA;strokeWidth=2;dashed=1;dashPattern=8 6;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontStyle=1;fontColor=#1D4ED8;align=left;spacingLeft=18;pointerEvents=0;" vertex="1" parent="left_panel">
+          <mxGeometry x="35" y="140" width="890" height="890" as="geometry" />
+        </mxCell>
+        <mxCell id="in1" value="&lt;b&gt;① 采集调度（manager = true）&lt;/b&gt;&lt;br&gt;MonitorCollectionScheduler 虚拟线程探测" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#1E293B;spacing=8;" vertex="1" parent="inline_proc">
+          <mxGeometry x="30" y="65" width="510" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="in2" value="&lt;b&gt;② 直接落库并立即放行&lt;/b&gt;&lt;br&gt;save(..., rulesReady = true) 写 MySQL" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#1E293B;spacing=8;" vertex="1" parent="inline_proc">
+          <mxGeometry x="30" y="225" width="510" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="in3" value="&lt;b&gt;③ 告警规则计算（rules = true）&lt;/b&gt;&lt;br&gt;AlertEvaluationScheduler 等扫描并触发告警" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#E11D48;strokeWidth=2;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#1E293B;spacing=8;" vertex="1" parent="inline_proc">
+          <mxGeometry x="30" y="385" width="510" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="in4" value="&lt;b&gt;④ 同进程直连通知路由&lt;/b&gt;&lt;br&gt;InlineAlertNotifications → WebhookRouting" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#1E293B;spacing=8;" vertex="1" parent="inline_proc">
+          <mxGeometry x="30" y="545" width="510" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="in5" value="&lt;b&gt;⑤ 异步多渠道投递（notifications = true）&lt;/b&gt;&lt;br&gt;WebhookNotifications 推送飞书 / 企微 / 邮件" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#059669;strokeColor=#047857;strokeWidth=2;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="inline_proc">
+          <mxGeometry x="30" y="705" width="510" height="125" as="geometry" />
+        </mxCell>
+
+        <!-- 单进程右侧两个状态说明盒（加宽至 290，文字留足边距） -->
+        <mxCell id="in_silent" value="&lt;b&gt;CollectionEventWorker&lt;/b&gt;&lt;br&gt;external() = false&lt;br&gt;启动期直接静默返回&lt;br&gt;零 Redis / Kafka 开销" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=2;dashed=1;dashPattern=8 5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#475569;spacing=10;" vertex="1" parent="inline_proc">
+          <mxGeometry x="570" y="160" width="290" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="in_extra" value="&lt;b&gt;同进程附带运行&lt;/b&gt;&lt;br&gt;· 远程采集器离线巡检&lt;br&gt;· 历史采样与遥测清理&lt;br&gt;· AI 巡检与插件轮询" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=2;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#4C1D95;spacing=10;align=left;spacingLeft=18;" vertex="1" parent="inline_proc">
+          <mxGeometry x="570" y="485" width="290" height="230" as="geometry" />
+        </mxCell>
+
+        <!-- 单进程内部连线 -->
+        <mxCell id="e_in12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=2.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="inline_proc" source="in1" target="in2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_in23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=2.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="inline_proc" source="in2" target="in3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_in34" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#E11D48;strokeWidth=2.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="inline_proc" source="in3" target="in4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_in45" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=2.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="inline_proc" source="in4" target="in5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 右侧大阵营：外部多进程四角色模式 -->
+        <mxCell id="right_panel" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=2.5;pointerEvents=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="130" width="1280" height="1060" as="geometry" />
+        </mxCell>
+        <mxCell id="right_pill" value="REDIS / KAFKA 外部多进程模式（四角色横向拆分）" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#6D28D9;strokeColor=#5B21B6;strokeWidth=2;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=24;fontStyle=1;fontColor=#FFFFFF;" vertex="1" parent="right_panel">
+          <mxGeometry x="260" y="22" width="760" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="right_sub" value="WATCH_EVENT_TRANSPORT=REDIS | KAFKA  ·  四个独立 watch-server 进程共用同一套 MySQL 状态" style="text;html=1;align=center;verticalAlign=middle;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#5B21B6;" vertex="1" parent="right_panel">
+          <mxGeometry x="40" y="88" width="1200" height="36" as="geometry" />
+        </mxCell>
+
+        <!-- 上排两角色：MANAGER & STORAGE -->
+        <mxCell id="role_mgr" value="&lt;b&gt;进程 ①：MANAGER 角色&lt;/b&gt;&lt;br&gt;manager=true · rules=false · notifications=false&lt;br&gt;· 采集调度、采集器巡检、数据清理、AI 巡检&lt;br&gt;· 验收采样写本地消息表并发布事件 ID" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#1E293B;spacing=10;align=left;spacingLeft=18;" vertex="1" parent="right_panel">
+          <mxGeometry x="40" y="145" width="580" height="255" as="geometry" />
+        </mxCell>
+        <mxCell id="role_sto" value="&lt;b&gt;进程 ②：STORAGE 角色&lt;/b&gt;&lt;br&gt;manager=false · rules=false · notifications=false&lt;br&gt;· 关停全部业务定时器，专心高吞吐写采样表&lt;br&gt;· 消费 SAMPLE → store() 落库（rules_ready=false）" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0891B2;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#1E293B;spacing=10;align=left;spacingLeft=18;" vertex="1" parent="right_panel">
+          <mxGeometry x="660" y="145" width="580" height="255" as="geometry" />
+        </mxCell>
+
+        <!-- 中央共享事件总线：本地消息表 + Redis/Kafka -->
+        <mxCell id="bus_mid" value="&lt;b&gt;MySQL 本地消息表 + Redis Streams / Kafka 事件通道&lt;/b&gt;&lt;br&gt;通道只传轻量事件主键 ID；正文、角色游标与完成状态（storage_at / rules_at / notification_at）全留 MySQL" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=3;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#78350F;spacing=12;" vertex="1" parent="right_panel">
+          <mxGeometry x="40" y="510" width="1200" height="150" as="geometry" />
+        </mxCell>
+
+        <!-- 下排两角色：RULES & NOTIFICATIONS -->
+        <mxCell id="role_rul" value="&lt;b&gt;进程 ③：RULES 角色&lt;/b&gt;&lt;br&gt;manager=false · rules=true · notifications=false&lt;br&gt;· 确认已落库后消费 SAMPLE 打开 rules_ready=true&lt;br&gt;· 跑全部告警规则定时器，触发后写 ALERT 入消息表" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E11D48;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#1E293B;spacing=10;align=left;spacingLeft=18;" vertex="1" parent="right_panel">
+          <mxGeometry x="40" y="775" width="580" height="255" as="geometry" />
+        </mxCell>
+        <mxCell id="role_not" value="&lt;b&gt;进程 ④：NOTIFICATIONS 角色&lt;/b&gt;&lt;br&gt;manager=false · rules=false · notifications=true&lt;br&gt;· 消费 ALERT → WebhookRouting 路由降噪与分组&lt;br&gt;· 仅本角色开启重复通知与多渠道投递定时器" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#1E293B;spacing=10;align=left;spacingLeft=18;" vertex="1" parent="right_panel">
+          <mxGeometry x="660" y="775" width="580" height="255" as="geometry" />
+        </mxCell>
+
+        <!-- 5 条独立垂直连线往返中央总线（每个出口/入口点完全错开，零交叉） -->
+        <mxCell id="e_mgr_bus" value="发布 SAMPLE / ALERT ID" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#1D4ED8;labelBackgroundColor=#F5F3FF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.242;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="right_panel" source="role_mgr" target="bus_mid">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_bus_sto" value="消费 SAMPLE 写库" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0891B2;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#0E7490;labelBackgroundColor=#F5F3FF;exitX=0.758;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="right_panel" source="bus_mid" target="role_sto">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_bus_rul" value="消费 SAMPLE 放行" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#E11D48;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#BE123C;labelBackgroundColor=#F5F3FF;exitX=0.14;exitY=1;exitDx=0;exitDy=0;entryX=0.29;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="right_panel" source="bus_mid" target="role_rul">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_rul_bus" value="写入 ALERT" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#B45309;labelBackgroundColor=#F5F3FF;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.362;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="right_panel" source="role_rul" target="bus_mid">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_bus_not" value="消费 ALERT 路由通知" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#047857;labelBackgroundColor=#F5F3FF;exitX=0.758;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="right_panel" source="bus_mid" target="role_not">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 底部核心区别对照条（参考 2.png 底部核心区别栏） -->
+        <mxCell id="diff_bar" value="" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=2;pointerEvents=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1225" width="2280" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="diff_title" value="核心区别" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#0F172A;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=24;fontStyle=1;fontColor=#FFFFFF;" vertex="1" parent="diff_bar">
+          <mxGeometry x="25" y="40" width="150" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="diff_l" value="&lt;b&gt;INLINE 单进程：&lt;/b&gt;零 Redis / Kafka 运维成本，采完直写库并同事务触发通知路由，适合本机学习与中小规模一键启动" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#1E3A8A;" vertex="1" parent="diff_bar">
+          <mxGeometry x="205" y="22" width="900" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="diff_vs" value="VS" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E2E8F0;strokeColor=#94A3B8;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontStyle=1;fontColor=#334155;" vertex="1" parent="diff_bar">
+          <mxGeometry x="1135" y="42" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="diff_r" value="&lt;b&gt;外部四角色：&lt;/b&gt;采集、存储、规则、通知各自独立进程互不拖垮，靠 MySQL 游标与先落库后算规则保障不丢不乱序" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#5B21B6;" vertex="1" parent="diff_bar">
+          <mxGeometry x="1225" y="22" width="1025" height="100" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="31.5.3">
+  <diagram name="洞察者后端四大业务主线总览" id="ch04-01-four-business-lines">
+    <mxGraphModel dx="2480" dy="1860" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="2420" pageHeight="1820" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- 总标题与副标题 -->
+        <mxCell id="title" value="洞察者 AI 全链路监控 · 后端四大业务主线总览" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=36;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="2360" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="底部底座与安全线托住全场 · 左右双入口接入监控与遥测数据 · 中枢汇总分发后驱动告警治理与可视化值守 · 顶层运维智能体基于真实证据完成排障与审批闭环" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="30" y="76" width="2360" height="36" as="geometry" />
+        </mxCell>
+
+        <!-- 顶层：运维智能体与人机协同闭环（第 18～20 章） -->
+        <mxCell id="band_ai" value="主线四（上层智能闭环）：大模型接入、只读巡检、告警调查与人机审批（第 18 ～ 20 章）" style="swimlane;startSize=54;rounded=1;arcSize=3;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=24;fontStyle=1;fontColor=#4C1D95;align=left;spacingLeft=18;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="30" y="130" width="2360" height="340" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ai_model" value="&lt;b&gt;① 统一模型协议与安全底座&lt;/b&gt;&lt;br&gt;• 主流提供方目录与连通探活&lt;br&gt;• 改址防凭据偷渡与流式跨分片脱敏&lt;br&gt;• 统一适配三大主流大模型协议" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#7C3AED;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#4C1D95;align=left;spacingLeft=16;spacingRight=14;spacing=8;" vertex="1" parent="band_ai">
+          <mxGeometry x="25" y="85" width="590" height="220" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ai_insp" value="&lt;b&gt;② 只读 AI 巡检与告警自动调查&lt;/b&gt;&lt;br&gt;• 服务端锁死服务范围与时间窗，纯只读取证&lt;br&gt;• 逐条原始证据反幻觉校验，杜绝编造结论&lt;br&gt;• 定时体检 + 告警爆发达门槛防风暴汇总研判" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7C3AED;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#4C1D95;align=left;spacingLeft=16;spacingRight=14;spacing=8;" vertex="1" parent="band_ai">
+          <mxGeometry x="785" y="85" width="675" height="220" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ai_wb" value="&lt;b&gt;③ AI 工作台、审批落库与双向 MCP&lt;/b&gt;&lt;br&gt;• 多轮流式排障追问，支持随时中断&lt;br&gt;• AI 起草配置方案 → 校验预览 → 管理员审批生效&lt;br&gt;• 只读 SOP 剧本、慢查询诊断、事件插件与双向 MCP" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#78350F;align=left;spacingLeft=16;spacingRight=14;spacing=8;" vertex="1" parent="band_ai">
+          <mxGeometry x="1665" y="85" width="670" height="220" as="geometry" />
+        </mxCell>
+
+        <mxCell id="eai_12" value="安全流式调用" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=3;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#6D28D9;labelBackgroundColor=#F5F3FF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="band_ai" source="ai_model" target="ai_insp">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-22" as="offset" /></mxGeometry>
+        </mxCell>
+        <mxCell id="eai_23" value="证据延续 / 变更" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=3;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#B45309;labelBackgroundColor=#F5F3FF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="band_ai" source="ai_insp" target="ai_wb">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-22" as="offset" /></mxGeometry>
+        </mxCell>
+
+        <!-- 中层左：双数据接入入口 -->
+        <mxCell id="band_in" value="双路数据入口（主动监控 + 应用遥测）" style="swimlane;startSize=54;rounded=1;arcSize=3;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=24;fontStyle=1;fontColor=#1E3A8A;align=left;spacingLeft=18;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="30" y="575" width="710" height="790" as="geometry" />
+        </mxCell>
+
+        <mxCell id="in_mon" value="&lt;b&gt;主线二：主动监控与分布式采集&lt;/b&gt;&lt;br&gt;&lt;b&gt;（第 07 ～ 10 章）&lt;/b&gt;&lt;br&gt;• 50 套内置模板与自定义模板，覆盖常见中间件&lt;br&gt;• 六类服务自动发现：扩缩容自动纳管并保历史&lt;br&gt;• 本机虚拟线程高并发探测 + 三道防脏写校验&lt;br&gt;• 跨网段独立采集器：公共池租约接管与离线告警" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#1E3A8A;align=left;spacingLeft=16;spacingRight=14;spacing=8;" vertex="1" parent="band_in">
+          <mxGeometry x="25" y="80" width="660" height="315" as="geometry" />
+        </mxCell>
+
+        <mxCell id="in_tel" value="&lt;b&gt;主线四（采集侧）：应用遥测与短任务指标&lt;/b&gt;&lt;br&gt;&lt;b&gt;（第 15 章）&lt;/b&gt;&lt;br&gt;• 兼容 OpenTelemetry 的 HTTP / gRPC 双协议接入&lt;br&gt;• 专用令牌绑定服务身份，入口限流与审计防冲垮&lt;br&gt;• 统一承接应用日志、分布式调用链与性能指标&lt;br&gt;• 支持 Pushgateway 短任务防重指标推送" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#064E3B;align=left;spacingLeft=16;spacingRight=14;spacing=8;" vertex="1" parent="band_in">
+          <mxGeometry x="25" y="445" width="660" height="315" as="geometry" />
+        </mxCell>
+
+        <!-- 中层中：分发、存储与统一服务身份中枢 -->
+        <mxCell id="band_hub" value="事件分发与统一观测中枢" style="swimlane;startSize=54;rounded=1;arcSize=3;html=1;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=24;fontStyle=1;fontColor=#1E293B;align=left;spacingLeft=18;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="890" y="575" width="600" height="790" as="geometry" />
+        </mxCell>
+
+        <mxCell id="hub_disp" value="&lt;b&gt;有序事件分发与两阶段放行&lt;/b&gt;&lt;br&gt;&lt;b&gt;（第 11 章）&lt;/b&gt;&lt;br&gt;• 单机内联直通 / 生产 Redis 或 Kafka 外部模式&lt;br&gt;• 本地消息表存正文，队列仅传轻量事件号&lt;br&gt;• 先确认采样落库，再放行规则计算&lt;br&gt;• 消费端幂等防重，崩溃重放不重复触发" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#1E3A8A;align=left;spacingLeft=16;spacingRight=14;spacing=8;" vertex="1" parent="band_hub">
+          <mxGeometry x="25" y="80" width="550" height="315" as="geometry" />
+        </mxCell>
+
+        <mxCell id="hub_store" value="&lt;b&gt;统一服务身份与多维查询分析&lt;/b&gt;&lt;br&gt;&lt;b&gt;（第 16 章）&lt;/b&gt;&lt;br&gt;• 按「服务名 · 环境 · 命名空间」贯通全量数据&lt;br&gt;• 日志多维检索、实时推送流与防误删审计&lt;br&gt;• 慢请求调用链瀑布图与耗时分布分析&lt;br&gt;• 高峰/正常 RED 绩效对照与真实观测拓扑" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#064E3B;align=left;spacingLeft=16;spacingRight=14;spacing=8;" vertex="1" parent="band_hub">
+          <mxGeometry x="25" y="445" width="550" height="315" as="geometry" />
+        </mxCell>
+
+        <!-- 中层右：告警治理与可视化值守输出 -->
+        <mxCell id="band_out" value="告警治理与日常值守输出" style="swimlane;startSize=54;rounded=1;arcSize=3;html=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=24;fontStyle=1;fontColor=#78350F;align=left;spacingLeft=18;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="1640" y="575" width="750" height="790" as="geometry" />
+        </mxCell>
+
+        <mxCell id="out_alt" value="&lt;b&gt;主线三：多源告警与值守通知降噪&lt;/b&gt;&lt;br&gt;&lt;b&gt;（第 12 ～ 14 章）&lt;/b&gt;&lt;br&gt;• 主动采样连击 + 日志 + PromQL + 11 类外部告警&lt;br&gt;• 维护静默、高优抑制与按标签分组收敛防刷屏&lt;br&gt;• 群里发清爽汇总，库里留全逐实例触发证据&lt;br&gt;• 异步租约投递至 Webhook、邮件、IM 与短信" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#DC2626;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#991B1B;align=left;spacingLeft=16;spacingRight=14;spacing=8;" vertex="1" parent="band_out">
+          <mxGeometry x="25" y="80" width="700" height="315" as="geometry" />
+        </mxCell>
+
+        <mxCell id="out_dash" value="&lt;b&gt;指标探索、看板、巡检与公开状态页&lt;/b&gt;&lt;br&gt;&lt;b&gt;（第 17 章）&lt;/b&gt;&lt;br&gt;• 多源指标对齐时间桶算组合公式，缺失保留断口&lt;br&gt;• 首页值守概览与乐观锁保护的自定义可视化看板&lt;br&gt;• Bulletin 实时巡检矩阵，一眼扫清异常节点&lt;br&gt;• 对外公开状态页与故障公告，减少沟通内耗" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#064E3B;align=left;spacingLeft=16;spacingRight=14;spacing=8;" vertex="1" parent="band_out">
+          <mxGeometry x="25" y="445" width="700" height="315" as="geometry" />
+        </mxCell>
+
+        <!-- 底层：平台底座、权限安全与长期数据保留（第 05、06、21 章） -->
+        <mxCell id="band_base" value="主线一：平台底座、权限安全与长期运行保障（横贯全部业务线 — 第 05、06、21 章）" style="swimlane;startSize=54;rounded=1;arcSize=3;html=1;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=24;fontStyle=1;fontColor=#1E293B;align=left;spacingLeft=18;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1465" width="2360" height="315" as="geometry" />
+        </mxCell>
+
+        <mxCell id="bs_1" value="&lt;b&gt;模块装配与四角色弹性部署（第 05 章）&lt;/b&gt;&lt;br&gt;• 八大业务模块零循环依赖，统一装配启动&lt;br&gt;• 单机一键全开学习 / 生产按四角色横向扩展" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#1E293B;align=left;spacingLeft=16;spacingRight=14;spacing=8;" vertex="1" parent="band_base">
+          <mxGeometry x="30" y="80" width="730" height="205" as="geometry" />
+        </mxCell>
+
+        <mxCell id="bs_2" value="&lt;b&gt;安装初始化与双通道权限隔离（第 06 章）&lt;/b&gt;&lt;br&gt;• 首次引导初始化、浏览器会话续期与一键锁屏&lt;br&gt;• 采集器 / 遥测 / 外部告警 / 只读 MCP 四类专用令牌" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#1E293B;align=left;spacingLeft=16;spacingRight=14;spacing=8;" vertex="1" parent="band_base">
+          <mxGeometry x="815" y="80" width="730" height="205" as="geometry" />
+        </mxCell>
+
+        <mxCell id="bs_3" value="&lt;b&gt;七类历史数据分层保留与清理（第 21 章）&lt;/b&gt;&lt;br&gt;• 采样三重防误删，保护告警证据与连击窗口&lt;br&gt;• 日志/链路同步标 AI 证据过期，事件流留 2 万条" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#1E293B;align=left;spacingLeft=16;spacingRight=14;spacing=8;" vertex="1" parent="band_base">
+          <mxGeometry x="1600" y="80" width="730" height="205" as="geometry" />
+        </mxCell>
+
+        <!-- 跨区主连线（全部直连或宽通道分流，零交叉、独立锚点） -->
+        <mxCell id="x_m_d" value="采集完成" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1D4ED8;strokeWidth=3.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#1D4ED8;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="in_mon" target="hub_disp">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-22" as="offset" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="x_t_s" value="遥测入库" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=3.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#047857;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="in_tel" target="hub_store">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-22" as="offset" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="x_d_a" value="落库后放行" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;strokeWidth=3.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="hub_disp" target="out_alt">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-22" as="offset" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="x_s_ds" value="多维查询" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=3.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#047857;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="hub_store" target="out_dash">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-22" as="offset" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="x_hub_ai" value="提供真实监控、日志与链路证据" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=3.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#6D28D9;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.4915;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="band_hub" target="band_ai">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="x_alt_ai" value="告警达策略触发研判 / 审批生效变更" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=3.5;dashed=1;dashPattern=8 6;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#B45309;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.8411;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="band_out" target="band_ai">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="x_base_in" value="鉴权与部署支撑" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=3;dashed=1;dashPattern=8 6;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.1504;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="band_base" target="band_in">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="x_base_hub" value="数据保留与锁协同" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=3;dashed=1;dashPattern=8 6;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.4915;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="band_base" target="band_hub">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="x_base_out" value="权限审计与证据留存" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=3;dashed=1;dashPattern=8 6;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontStyle=1;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.8411;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="band_base" target="band_out">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

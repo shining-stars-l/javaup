@@ -66,8 +66,8 @@ const projects = [
     subtitle: '让全链路拥有AI分析和监察的能力',
     description: '洞察者 AI 全链路监控内置 50 份监控定义，覆盖微服务、数据库、中间件和网络设备。当同一服务的告警达到策略阈值，运维智能体就会调取指标、日志和调用链，生成附带原始记录引用的巡检报告。',
     features: ['多协议分布式采集', '全链路追踪', '告警降噪', '智能体多轮调查', '自动巡检与研判', 'MCP 工具接入', '配置变更审批'],
-    image: '/img/insight-monitor/screenshots/watch-overview.png',
-    imageAlt: 'Watch 工作台首页，展示 practice-service 的健康状态、活动告警和近期 HTTP 探测数据',
+    image: '/img/insight-monitor/洞察者AI全链路监控宣传图(动态).svg',
+    imageAlt: '洞察者 AI 全链路监控架构宣传图：展示服务发现与分布式采集、OpenTelemetry 全链路追踪、事件一致性中枢、多源告警降噪、运维智能体只读取证闭环、双向 MCP 工具互联与人工变更审批',
     links: [{ label: '查看项目详情', to: '/insight-monitor/overview/project-intro' }],
   },
   {
@@ -281,7 +281,10 @@ function ProjectsDivider() {
 // Showcase 布局（保留核心结构，去掉 emoji）
 function ShowcaseSection({ project, index }) {
   const isEven = index % 2 === 0;
-  const isDiagram = project.id === 'super-agent' || project.id === 'agent-up-memory';
+  const isDiagram =
+    project.id === 'insight-monitor' ||
+    project.id === 'super-agent' ||
+    project.id === 'agent-up-memory';
   const sectionRef = useScrollReveal(0.2);
 
   return (

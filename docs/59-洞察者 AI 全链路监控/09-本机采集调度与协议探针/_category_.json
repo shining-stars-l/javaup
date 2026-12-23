@@ -1,0 +1,9 @@
+{
+  "label": "本机采集调度与协议探针",
+  "position": 9,
+  "collapsed": false,
+  "link": {
+    "type": "generated-index",
+    "slug": "/insight-monitor/local-collection"
+  }
+}

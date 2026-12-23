@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="31.5.3">
+  <diagram name="安装初始化状态机与并发加锁流转" id="watch-setup-statemachine">
+    <mxGraphModel dx="2550" dy="1500" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="2460" pageHeight="1420" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- 总标题与副标题 -->
+        <mxCell id="title" value="安装初始化状态机五态流转与并发加锁机制" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=34;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1500" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="JVM synchronized 保护内存阶段 · MySQL id=1 FOR UPDATE 串行化多节点初始化 · finally 防止卡死在 INITIALIZING" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="40" y="75" width="1750" height="35" as="geometry" />
+        </mxCell>
+
+        <!-- 左侧主区域：触发源 + 五态状态机 -->
+        <!-- 顶部两个触发源 -->
+        <mxCell id="trig_boot" value="&lt;b&gt;触发源 ①：启动期自动验收&lt;/b&gt;&lt;br&gt;afterSingletonsInstantiated() → refresh(false)" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#1D4ED8;strokeColor=#1E40AF;strokeWidth=2;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#FFFFFF;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="170" y="135" width="570" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="trig_check" value="&lt;b&gt;触发源 ②：向导点「检查数据库」&lt;/b&gt;&lt;br&gt;POST /api/setup/check → refresh(true)" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#1E3A8A;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="790" y="135" width="570" height="105" as="geometry" />
+        </mxCell>
+
+        <!-- 状态 1：CHECKING_DATABASE -->
+        <mxCell id="st_check" value="&lt;b&gt;状态 ①：CHECKING_DATABASE&lt;/b&gt;&lt;br&gt;读取或重试 Flyway 迁移 · 加锁导入旧 OTLP 令牌并查账号表" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#4C1D95;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="380" y="325" width="770" height="115" as="geometry" />
+        </mxCell>
+
+        <!-- 状态 2：DATABASE_UNAVAILABLE -->
+        <mxCell id="st_unavail" value="&lt;b&gt;状态 ②：DATABASE_UNAVAILABLE&lt;/b&gt;&lt;br&gt;Flyway 未通过或连库事务异常&lt;br&gt;页面提示修复 MySQL 后重试" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#E11D48;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#9F1239;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="130" y="565" width="440" height="150" as="geometry" />
+        </mxCell>
+
+        <!-- 状态 3：CREATE_ADMIN -->
+        <mxCell id="st_create" value="&lt;b&gt;状态 ③：CREATE_ADMIN&lt;/b&gt;&lt;br&gt;已迁表、旧令牌已导入&lt;br&gt;空库且未配初始密码，等待建号" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#92400E;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="630" y="565" width="450" height="150" as="geometry" />
+        </mxCell>
+
+        <!-- 状态 4：INITIALIZING -->
+        <mxCell id="st_init" value="&lt;b&gt;状态 ④：INITIALIZING（事务建号中）&lt;/b&gt;&lt;br&gt;加行锁 → 二次查 hasAccounts()&lt;br&gt;创建首个 ADMIN + 保存可选系统设置" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#6D28D9;strokeColor=#5B21B6;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#FFFFFF;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="605" y="960" width="500" height="155" as="geometry" />
+        </mxCell>
+
+        <!-- 状态 5：READY -->
+        <mxCell id="st_ready" value="&lt;b&gt;状态 ⑤：READY（就绪终态）&lt;/b&gt;&lt;br&gt;SetupConfiguration 全量放行&lt;br&gt;定时任务与业务接口正常工作&lt;br&gt;再次调 /setup 接口一律返 409" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#059669;strokeColor=#047857;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#FFFFFF;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1245" y="950" width="405" height="175" as="geometry" />
+        </mxCell>
+
+        <!-- 连线：双触发源进入 CHECKING_DATABASE（两条笔直竖线进入顶部独立入口） -->
+        <mxCell id="e_boot_chk" value="读迁移状态" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1D4ED8;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#1D4ED8;labelBackgroundColor=#FFFFFF;exitX=0.65;exitY=1;exitDx=0;exitDy=0;entryX=0.208;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="trig_boot" target="st_check">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_chkbtn_chk" value="重试迁移" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#2563EB;labelBackgroundColor=#FFFFFF;exitX=0.35;exitY=1;exitDx=0;exitDy=0;entryX=0.792;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="trig_check" target="st_check">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 连线：CHECKING_DATABASE 三路分叉（3 个完全错开的底部出口） -->
+        <mxCell id="e_chk_unavail" value="未迁移 / 连库报错" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#E11D48;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#BE123C;labelBackgroundColor=#FFFFFF;exitX=0.14;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="st_check" target="st_unavail">
+          <mxGeometry x="-0.15" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="488" y="495" />
+              <mxPoint x="350" y="495" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_chk_create" value="空库且无初始密码" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#B45309;labelBackgroundColor=#FFFFFF;exitX=0.62;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="st_check" target="st_create">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_chk_ready" value="已有账号 / 初始密码自动建号" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#047857;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="st_check" target="st_ready">
+          <mxGeometry x="0.18" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1447" y="382" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 连线：DATABASE_UNAVAILABLE 走最左侧外走廊重试回到 CHECKING_DATABASE -->
+        <mxCell id="e_unavail_retry" value="修好 MySQL 后&lt;br&gt;点「检查数据库」" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563EB;strokeWidth=2.5;dashed=1;dashPattern=8 6;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#1D4ED8;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="st_unavail" target="st_check">
+          <mxGeometry x="0.1" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="50" y="640" />
+              <mxPoint x="50" y="382" />
+            </Array>
+            <mxPoint x="120" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 连线：CREATE_ADMIN <-> INITIALIZING 双独立竖线（左右错开标签，绝不重叠） -->
+        <mxCell id="e_cr_init" value="POST /api/setup/initialize&lt;br&gt;提交首个管理员" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6D28D9;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#5B21B6;labelBackgroundColor=#FFFFFF;exitX=0.18;exitY=1;exitDx=0;exitDy=0;entryX=0.212;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="st_create" target="st_init">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-65" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_init_back" value="finally 兜底：400 参数校验失败&lt;br&gt;回退防卡死" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=2.5;dashed=1;dashPattern=8 5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#B45309;labelBackgroundColor=#FFFFFF;exitX=0.84;exitY=0;exitDx=0;exitDy=0;entryX=0.878;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="st_init" target="st_create">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="75" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 连线：INITIALIZING -> READY（成功） 与 INITIALIZING -> DATABASE_UNAVAILABLE（连库失败） -->
+        <mxCell id="e_init_ok" value="提交成功" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#047857;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="st_init" target="st_ready">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_init_fail" value="catch 数据访问异常&lt;br&gt;退回不可用" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#E11D48;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#BE123C;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="st_init" target="st_unavail">
+          <mxGeometry x="-0.2" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="350" y="1038" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 右侧解剖面板：MySQL 分布式行锁事务与旧令牌导入 -->
+        <mxCell id="tx_panel" value="事务内幕：分布式行锁与旧令牌导入" style="swimlane;startSize=48;rounded=1;arcSize=6;html=1;fillColor=#F8FAFC;strokeColor=#0891B2;strokeWidth=2.5;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=24;fontStyle=1;fontColor=#0E7490;align=left;spacingLeft=20;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="1715" y="135" width="700" height="1080" as="geometry" />
+        </mxCell>
+        <mxCell id="tx1" value="&lt;b&gt;① 抢占 MySQL 分布式行锁&lt;/b&gt;&lt;br&gt;SELECT id FROM watch_system_settings&lt;br&gt;WHERE id = 1 FOR UPDATE&lt;br&gt;（V40 预置单行，多节点并发初始化在此排队）" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ECFEFF;strokeColor=#0891B2;strokeWidth=2;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#155E75;spacing=10;align=left;spacingLeft=18;" vertex="1" parent="tx_panel">
+          <mxGeometry x="35" y="75" width="630" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="tx2" value="&lt;b&gt;② 幂等导入环境变量旧 OTLP 令牌&lt;/b&gt;&lt;br&gt;LegacyOtlpTokens.importTokens()&lt;br&gt;· 解析 SERVICE_TOKENS / IDENTITY_TOKENS&lt;br&gt;· 同一服务三元组已存在则静默跳过，绝不覆盖轮换/撤销" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7C3AED;strokeWidth=2;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#1E293B;spacing=10;align=left;spacingLeft=18;" vertex="1" parent="tx_panel">
+          <mxGeometry x="35" y="325" width="630" height="205" as="geometry" />
+        </mxCell>
+        <mxCell id="tx3" value="&lt;b&gt;③ 锁内二次检查 accounts.hasAccounts()&lt;/b&gt;&lt;br&gt;· 防止两个节点同时提交建两个首个管理员&lt;br&gt;· 慢一步的节点发现已建号，自动切 READY 并返 409" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#78350F;spacing=10;align=left;spacingLeft=18;" vertex="1" parent="tx_panel">
+          <mxGeometry x="35" y="590" width="630" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="tx4" value="&lt;b&gt;④ 同事务建首个 ADMIN + 可选系统设置&lt;/b&gt;&lt;br&gt;accounts.create(..., ADMIN) + settings.save(...)&lt;br&gt;全部成功提交后释放行锁，状态翻转为 READY" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=22;fontColor=#065F46;spacing=10;align=left;spacingLeft=18;" vertex="1" parent="tx_panel">
+          <mxGeometry x="35" y="835" width="630" height="190" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_tx12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0891B2;strokeWidth=2.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="tx_panel" source="tx1" target="tx2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_tx23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=2.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="tx_panel" source="tx2" target="tx3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_tx34" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D97706;strokeWidth=2.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="tx_panel" source="tx3" target="tx4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 底部图例容器 -->
+        <mxCell id="leg_box" value="" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.5;pointerEvents=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1280" width="2375" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="l1s" value="" style="rounded=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=2;" vertex="1" parent="leg_box">
+          <mxGeometry x="30" y="18" width="32" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="l1t" value="中间过渡态（检查 / 建号中）" style="text;html=1;align=left;verticalAlign=middle;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#334155;" vertex="1" parent="leg_box">
+          <mxGeometry x="75" y="12" width="280" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="l2s" value="" style="rounded=1;fillColor=#FFF1F2;strokeColor=#E11D48;strokeWidth=2;" vertex="1" parent="leg_box">
+          <mxGeometry x="375" y="18" width="32" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="l2t" value="异常等待重试态" style="text;html=1;align=left;verticalAlign=middle;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#334155;" vertex="1" parent="leg_box">
+          <mxGeometry x="420" y="12" width="160" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="l3s" value="" style="rounded=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2;" vertex="1" parent="leg_box">
+          <mxGeometry x="605" y="18" width="32" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="l3t" value="等待创建首个管理员" style="text;html=1;align=left;verticalAlign=middle;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#334155;" vertex="1" parent="leg_box">
+          <mxGeometry x="650" y="12" width="200" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="l4s" value="" style="rounded=1;fillColor=#059669;strokeColor=#047857;strokeWidth=2;" vertex="1" parent="leg_box">
+          <mxGeometry x="875" y="18" width="32" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="l4t" value="就绪终态 READY" style="text;html=1;align=left;verticalAlign=middle;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#334155;" vertex="1" parent="leg_box">
+          <mxGeometry x="920" y="12" width="180" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="l5t" value="虚线箭头：异常回退或修库后的重试闭环路径（均受 synchronized + 行锁保护）" style="text;html=1;align=right;verticalAlign=middle;fontFamily=PingFang SC,Microsoft YaHei,Helvetica Neue,Arial;fontSize=20;fontColor=#475569;" vertex="1" parent="leg_box">
+          <mxGeometry x="1265" y="12" width="1080" height="36" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
